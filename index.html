@@ -84,16 +84,16 @@
   }
   #bSkill:active { transform: none; margin: 0; }
   #bSkill .face { position: absolute; inset: 11%; border-radius: 50%; background: #fff3d6; display: grid; place-items: center; }
-  #bSkill svg { width: 76%; height: 76%; }
+  #bSkill canvas { width: 84%; }
   #bSkill .count { position: absolute; inset: 0; display: grid; place-items: center; font-size: calc(var(--d) * .4); color: var(--ink); }
   #bSkill .tag {
     position: absolute; left: 50%; bottom: calc(var(--d) * -.13); transform: translateX(-50%);
     padding: 1px 9px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 13px; line-height: 18px; white-space: nowrap;
   }
-  #bSkill[data-state="wait"] svg { opacity: .22; }
+  #bSkill[data-state="wait"] canvas { opacity: .22; }
   #bSkill[data-state="locked"] { cursor: default; }
   #bSkill[data-state="locked"] .face { background: #d9c8d4; }
-  #bSkill[data-state="locked"] svg { opacity: .4; }
+  #bSkill[data-state="locked"] canvas { opacity: .4; }
   #bSkill[data-state="ready"] { animation: ready 1.3s ease-in-out infinite; }
   #bSkill[data-state="ready"] .tag { background: var(--berry); }
   @keyframes ready { 50% { box-shadow: 0 0 0 3px #4a2545, 0 0 0 9px rgb(255 214 102 / .75); } }
@@ -130,6 +130,29 @@
   .levels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
   .levels button { padding: 16px 12px; }
   .levels b { font-size: 21px; color: var(--berry-dark); }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .three button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 8px; font-weight: 600; font-size: 14px; line-height: 1.3; }
+  .three canvas { width: 96px; height: 84px; }
+  .three b { font-size: 18px; }
+  .three button[aria-pressed="true"] { border-color: var(--berry); background: #ffe9f0; }
+  .three .state { margin-top: auto; padding-top: 4px; font-weight: 700; color: var(--berry-dark); }
+  #chests button.gone { visibility: hidden; }
+  #chests button.won { border-color: #f0a312; background: #fff3cf; animation: pop .45s ease-out; }
+  @keyframes pop { 0% { transform: scale(.7); } 60% { transform: scale(1.12); } }
+  .friends { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 6px; margin: 0 0 14px; }
+  .friends div { font-size: 12px; line-height: 1.2; font-weight: 600; }
+  .friends canvas { display: block; width: 64px; height: 56px; margin: 0 auto; }
+  .stars { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; text-align: left; }
+  .stars li { padding: 6px 10px; border: 2px solid var(--line); border-radius: 12px; background: #fff; font-size: 13px; line-height: 1.3; opacity: .62; }
+  .stars li.done { opacity: 1; border-color: #f0a312; background: #fff3cf; }
+  .stars b { display: block; font-size: 15px; }
+  #toast {
+    position: fixed; z-index: 9; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); width: max-content; max-width: 88vw; transform: translate(-50%, 180%); pointer-events: none;
+    padding: 8px 18px; border: 3px solid var(--ink); border-radius: 18px; background: #fff3cf; font-weight: 700; text-align: center; line-height: 1.25;
+    box-shadow: 0 5px 0 rgb(74 37 69 / .4); transition: transform .3s cubic-bezier(.3, 1.5, .6, 1), visibility 0s .3s; visibility: hidden;
+  }
+  #toast.on { transform: translate(-50%, 0); visibility: visible; transition: transform .3s cubic-bezier(.3, 1.5, .6, 1); }
+  #toast small { display: block; font-size: 13px; font-weight: 600; color: var(--berry-dark); }
   .match { display: flex; align-items: center; gap: 20px; width: auto; padding: 16px; }
   .match .side { width: 250px; }
   #board { flex: none; border-radius: 16px; touch-action: none; cursor: pointer; outline-offset: 3px; }
@@ -142,6 +165,7 @@
   @media (max-width: 620px) {
     .bar { column-gap: 6px; --y: 6px; --x: 8px; } .stat { padding: 0 9px; }
     .shop { grid-template-columns: repeat(2, 1fr); } .meter { width: 86px; }
+    .three { gap: 6px; } .three button { padding: 8px 4px; font-size: 13px; } .three canvas { width: 80px; height: 70px; }
     .card { padding: 18px 16px; } .card h1 { font-size: 36px; }
   }
   @media (max-height: 460px) {
@@ -149,9 +173,10 @@
     .card { padding: 9px 16px; } .card h1 { font-size: 27px; } .card h2 { font-size: 21px; }
     .card p { margin-bottom: 8px; font-size: 14px; } .card .small { margin-top: 6px; }
     .shop { grid-template-columns: repeat(4, 1fr); }
+    .three button { padding: 5px 6px; gap: 1px; font-size: 13px; } .three canvas { width: 64px; height: 56px; } .three { margin-bottom: 8px; }
     .shop .icon { width: 46px; height: 40px; } .shop button { padding: 5px; gap: 1px; } .levels button { padding: 8px; }
   }
-  @media (prefers-reduced-motion: reduce) { #bSkill[data-state="ready"] { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { #toast { transition: none; } #chests button.won { animation: none; } #bSkill[data-state="ready"] { animation: none; } }
 </style>
 </head>
 <body>
@@ -172,7 +197,7 @@
 <main id="stage">
   <canvas id="game" aria-label="Castle defense game"></canvas>
   <button id="bSkill" data-state="locked">
-    <span class="face"><svg viewBox="0 0 40 40"><path d="M10 19a7 7 0 01.500-13.500A9 9 0 0127 6a6.500 6.500 0 013 13z" fill="#8fc7ee" stroke="#4a2545" stroke-width="2"/><circle cx="11" cy="28" r="5" fill="#ff9f1c" stroke="#4a2545" stroke-width="1.800"/><circle cx="29" cy="27" r="4.500" fill="#ef476f" stroke="#4a2545" stroke-width="1.800"/><circle cx="20" cy="33" r="4.500" fill="#ffd34f" stroke="#4a2545" stroke-width="1.800"/></svg><span class="count" id="skillCount"></span></span>
+    <span class="face"><canvas id="skillArt" width="128" height="112"></canvas><span class="count" id="skillCount"></span></span>
     <span class="tag" id="skillTag"></span>
   </button>
   <div id="turn">Turn your phone sideways for a bigger view</div>
@@ -185,8 +210,9 @@
     <div class="row">
       <button class="primary" id="bStart">Play</button>
       <button id="bNew" hidden>New game</button>
+      <button class="bAlbum">Album</button>
     </div>
-    <p class="small">Aim with your mouse or finger and hold to throw. Keyboard: arrows aim, Space throws, E for Fruit Rain, P pauses, M sounds, N music.</p>
+    <p class="small">Aim with your mouse or finger and hold to throw. Keyboard: arrows aim, Space throws, E for your special, P pauses, M sounds, N music.</p>
     <p class="small" id="saveNote"></p>
   </div>
 </section>
@@ -208,10 +234,40 @@
     <h2 id="shopTitle"></h2>
     <p id="shopText"></p>
     <div class="shop" id="shop"></div>
-    <button class="primary" id="bNext"></button>
+    <div class="row"><button id="bHeroes">Heroes</button><button class="primary" id="bNext"></button><button class="bAlbum">Album</button></div>
   </div>
 </section>
 
+<section class="panel" id="pHeroes" hidden>
+  <div class="card">
+    <h2>Pick your hero</h2>
+    <p>Each one throws differently and has a special of their own. Switch between waves as often as you like.</p>
+    <div class="three" id="heroes"></div>
+    <button class="primary" id="bHeroDone">Done</button>
+  </div>
+</section>
+
+<section class="panel" id="pChest" hidden>
+  <div class="card">
+    <h2 id="chestTitle">Treasure!</h2>
+    <p id="chestText"></p>
+    <div class="three" id="chests"></div>
+    <button class="primary" id="bChest">Keep going</button>
+  </div>
+</section>
+
+<section class="panel" id="pAlbum" hidden>
+  <div class="card">
+    <h2>Friends you've made</h2>
+    <p id="albumText"></p>
+    <div class="friends" id="friends"></div>
+    <h2>Achievements</h2>
+    <ul class="stars" id="stars"></ul>
+    <button class="primary" id="bAlbumDone">Done</button>
+  </div>
+</section>
+
+<div id="toast" role="status"></div>
 <section class="panel" id="pMatch" hidden>
   <div class="card match">
     <canvas id="board" tabindex="0" aria-label="Fruit matching board"></canvas>
@@ -252,10 +308,18 @@
    the original close-up view; menus and labels inside the scene use it to stay readable.
    RANGE = how far out grumps start throwing things and defenders start helping. */
 const ZOOM = 1.4, W = 960 * ZOOM, H = 590, TOP = H - 540 * ZOOM, GROUND = 452, WALL_X = 236, RANGE = 960;
-/* Grumps walk a longer way now, so they move a bit quicker than before */
-const HURRY = 1.45;
+/* HURRY = how fast every grump moves. PUSH = how far berries shove them back (1 is the old, bouncier feel). */
+const HURRY = 1.6, PUSH = 0.6;
 const HERO = { x: 132, y: 172 };
 const GRAVITY = 1100, SHOT_GRAVITY = 620;
+
+/* rate = time between throws and dmg = strength, both compared to the koala. splash = how wide a hit spreads. from = wave that unlocks them. */
+const HEROES = {
+  koala: { name: 'Koala', kind: 'berry', rate: 1, dmg: 1, speed: 820, from: 1, skill: 'Fruit Rain', about: 'Good at everything. Fruit Rain hits every grump.' },
+  bunny: { name: 'Bunny', kind: 'carrot', rate: 0.56, dmg: 0.63, speed: 1050, from: 6, skill: 'Carrot Party', about: 'Super fast carrots. Carrot Party aims all by itself.' },
+  fox:   { name: 'Fox', kind: 'melon', rate: 1.8, dmg: 1.1, speed: 760, splash: 78, from: 11, skill: 'Big Chill', about: 'Slow melons that splash a group. Big Chill freezes everyone.' }
+};
+const hero = () => HEROES[S.hero] || HEROES.koala;
 
 /* The name the grumps shout. Change it here. */
 const PLAYER_NAME = 'Emily';
@@ -268,37 +332,46 @@ const GROUP_CHANTS = [`Get ${PLAYER_NAME}!`, `${PLAYER_NAME}! ${PLAYER_NAME}!`, 
 const LINES = {
   onion: [`You'll cry, ${PLAYER_NAME}!`], bee: [`Buzz off, ${PLAYER_NAME}!`], chili: [`Too spicy, ${PLAYER_NAME}?`],
   cloud: [`Bad hair day, ${PLAYER_NAME}!`], radish: ['Boing! Boing!'], walnut: [`Tough nut, ${PLAYER_NAME}!`],
+  crab: [`Pinch pinch, ${PLAYER_NAME}!`], puffer: ['I am NOT puffy!'], turtle: ['Hide behind me!'], cactus: ['You cannot push me!'],
+  scorpion: ['Mind the tail!'], snowman: [`Do you want to go away, ${PLAYER_NAME}?`], snowball: ['Wheee!'], icecube: ['Stay frosty!'],
   garlic: ['Three of me!'], clove: ['Tiny but mad!'], parrot: [`${PLAYER_NAME} wants a cracker!`], mushroom: ['Go team Grump!'],
   king: [`${PLAYER_NAME}! Eat your greens!`, 'Bow to Broccoli!', `I want that castle, ${PLAYER_NAME}!`],
   queen: [`Get ${PLAYER_NAME}, my bees!`, 'Honey bombs away!', `Bzzz-bye, ${PLAYER_NAME}!`],
-  durian: [`Smell my power, ${PLAYER_NAME}!`, 'Ready to roll!', 'I am a fruit too!']
+  durian: [`Smell my power, ${PLAYER_NAME}!`, 'Ready to roll!', 'I am a fruit too!'],
+  walrus: [`I want an iceberg, ${PLAYER_NAME}!`, 'Belly slide!', 'Snowball time!'],
+  captain: [`Arr! Get ${PLAYER_NAME}!`, 'All paws on deck!'], baroness: ['Extra frosting for you!', `My cakes are better, ${PLAYER_NAME}!`]
 };
 const THROW_LINES = [`Catch, ${PLAYER_NAME}!`, `Snack time, ${PLAYER_NAME}!`, 'Splat!', `Special delivery for ${PLAYER_NAME}!`];
 const HAPPY_LINES = [`Sorry, ${PLAYER_NAME}!`, `${PLAYER_NAME} is nice!`, 'Yum, berries!', 'I needed that!', `Bye, ${PLAYER_NAME}!`, 'Best day ever!'];
 /* Silly things grumps throw. Berries can knock them out of the air. */
 const ITEMS = {
   tomato: { dmg: 3, colors: ['#ee3e36', '#ffb0a6'] }, sock: { dmg: 1, colors: ['#7fd3f2', '#fff'] },
-  pie: { dmg: 2, colors: ['#fff6e6', '#d99a4e'] }, honey: { dmg: 5, colors: ['#ffc93c', '#f4a514'] }
+  pie: { dmg: 2, colors: ['#fff6e6', '#d99a4e'] }, honey: { dmg: 5, colors: ['#ffc93c', '#f4a514'] },
+  snow: { dmg: 2, colors: ['#fff', '#cfe8fb'] }
 };
+const ammo = () => pick(here() === 'snow' ? ['snow', 'snow', 'sock'] : ['tomato', 'sock', 'pie']);
 
 /* How quickly each mode gets harder. Bigger numbers = tougher, except gap and minGap
    (seconds between grumps), where smaller = tougher. most = the largest wave.
    rescue = how many waves must pass before Fruit Frenzy can save the castle again.
-   mercy = after a loss, grumps have this share of their strength on the next try. */
+   mercy = after a loss, grumps have this share of their strength on the next try.
+   streak = seconds you have to cheer up the next grump and keep a streak going. */
 const LEVELS = {
-  cozy:      { name: 'Cozy',      hp: 0.18, curve: 0.036, extra: 0.05, most: 28, start: 1.75, gap: 0.07, minGap: 0.85, bite: 0.05, boss: 1.6, rescue: 2, mercy: 0.88 },
-  challenge: { name: 'Challenge', hp: 0.42, curve: 0.056, extra: 0.09, most: 34, start: 1.25, gap: 0.06, minGap: 0.72, bite: 0.09, boss: 1.5, rescue: 3, mercy: 0.9 }
+  cozy:      { name: 'Cozy',      hp: 0.24, curve: 0.046, extra: 0.05, most: 28, start: 1.75, gap: 0.07, minGap: 0.85, bite: 0.05, boss: 1.6, rescue: 2, mercy: 0.88, streak: 3.4 },
+  challenge: { name: 'Challenge', hp: 0.5, curve: 0.072, extra: 0.09, most: 34, start: 1.25, gap: 0.06, minGap: 0.72, bite: 0.09, boss: 1.5, rescue: 3, mercy: 0.9, streak: 2.4 }
 };
 
 /* from = first wave it appears. wave = [how far, how fast] a flyer moves up and down.
-   hop = seconds between jumps, leap = jump strength, mass = how hard it is to knock back. */
+   hop = seconds between jumps, leap = jump strength, mass = how hard it is to knock back (above 4 = can't be pushed).
+   maps = where it lives (missing = everywhere). native = already dressed for its map. steady = never jumps.
+   shield = strength of the bubble that protects it and everyone close by. */
 const ENEMIES = {
   onion: { name: 'Grumpy Onion',  from: 1, hp: 3,   speed: 46, hit: 5, coins: 5,  pts: 10, r: 27, hop: 3.2, leap: 330, toss: true },
-  bee:   { name: 'Cranky Bee',    from: 2, hp: 2,   speed: 60, hit: 4, coins: 6,  pts: 15, r: 23, fly: true, wave: [58, 2.3] },
-  chili: { name: 'Hothead Chili', from: 3, hp: 2.5, speed: 88, hit: 4, coins: 6,  pts: 15, r: 24, hop: 2.2, leap: 420, toss: true },
+  bee:   { name: 'Cranky Bee',    from: 2, maps: ['meadow', 'desert', 'snow'], hp: 2,   speed: 60, hit: 4, coins: 6,  pts: 15, r: 23, fly: true, wave: [58, 2.3] },
+  chili: { name: 'Hothead Chili', from: 3, maps: ['meadow', 'desert'], hp: 2.5, speed: 88, hit: 4, coins: 6,  pts: 15, r: 24, hop: 2.2, leap: 420, toss: true },
   cloud: { name: 'Stormy Cloud',  from: 4, hp: 5.5, speed: 32, hit: 7, coins: 13, pts: 30, r: 36, fly: true, wave: [34, 1.1], reach: 105, zap: true, mass: 2 },
-  radish:   { name: 'Bouncy Radish',  from: 6,  hp: 3.4, speed: 62, hit: 5, coins: 8,  pts: 20, r: 28, hop: 0.3, leap: 540 },
-  walnut:   { name: 'Walnut Grump',   from: 7,  hp: 3.5, speed: 40, hit: 6, coins: 10, pts: 25, r: 26, mass: 1.5, joy: 'nut',
+  radish:   { name: 'Bouncy Radish',  from: 19, maps: ['snow', 'meadow'], hp: 3.4, speed: 62, hit: 5, coins: 8,  pts: 20, r: 28, hop: 0.3, leap: 540 },
+  walnut:   { name: 'Walnut Grump',   from: 13, maps: ['desert', 'meadow'], hp: 3.5, speed: 40, hit: 6, coins: 10, pts: 25, r: 26, mass: 1.5, joy: 'nut',
     setup: e => { e.shell = e.shellMax = 3 + Math.floor(S.wave / 8); },
     armor: (e, dmg, kick) => {
       if (!e.shell) return dmg;
@@ -308,11 +381,21 @@ const ENEMIES = {
       if (e.shell <= 0) { e.shell = 0; e.look = 'nut'; e.speed *= 1.7; burst(e.x, e.y - 16, 14, ['#b57a45', '#7c4a26', '#ffe9c4']); }
       return 0;
     } },
-  garlic:   { name: 'Grouchy Garlic', from: 8,  hp: 5,   speed: 38, hit: 6, coins: 7,  pts: 25, r: 29, mass: 1.6, toss: true,
+  garlic:   { name: 'Grouchy Garlic', from: 14, maps: ['desert', 'snow', 'meadow'], hp: 5,   speed: 38, hit: 6, coins: 7,  pts: 25, r: 29, mass: 1.6, toss: true,
     gone: e => { if (S.party) return; for (let i = 0; i < 3; i++) { const c = spawn('clove', e.x + i * 14, e.y - 6); jump(c, 330 + i * 60, -90 + i * 110); c.hopIn = 1.5; } } },
   clove:    { name: 'Clove',          from: Infinity, hp: 1.2, speed: 72, hit: 3, coins: 2, pts: 5, r: 18, hop: 1.6, leap: 300 },
-  parrot:   { name: 'Peeved Parrot',  from: 9,  hp: 3,   speed: 66, hit: 5, coins: 9,  pts: 25, r: 26, fly: true, wave: [22, 3] },
-  mushroom: { name: 'Moody Mushroom', from: 11, hp: 5,   speed: 36, hit: 4, coins: 14, pts: 35, r: 30, mass: 1.5, toss: true },
+  parrot:   { name: 'Peeved Parrot',  from: 9, maps: ['water', 'meadow'], hp: 3,   speed: 66, hit: 5, coins: 9,  pts: 25, r: 26, fly: true, wave: [22, 3] },
+  mushroom: { name: 'Moody Mushroom', from: 21, maps: ['snow', 'meadow'], hp: 5,   speed: 36, hit: 4, coins: 14, pts: 35, r: 30, mass: 1.5, toss: true },
+  crab:     { name: 'Crabby Crab',    from: 6,  maps: ['water'], native: true, hp: 3.2, speed: 64, hit: 5, coins: 8,  pts: 20, r: 27, hop: 2.4, leap: 340, toss: true },
+  puffer:   { name: 'Puffy Puffer',   from: 7,  maps: ['water'], native: true, hp: 4,   speed: 44, hit: 5, coins: 10, pts: 25, r: 27, fly: true, wave: [46, 1.7],
+    struck: e => { e.r = Math.min(42, e.r + 5); } }, // every hit makes it bigger
+  turtle:   { name: 'Shield Turtle',  from: 8,  maps: ['water', 'desert', 'meadow'], native: true, hp: 4.5, speed: 36, hit: 5, coins: 14, pts: 35, r: 30, mass: 2, steady: true, shield: 3 },
+  cactus:   { name: 'Stubborn Cactus', from: 11, maps: ['desert'], native: true, hp: 5.5, speed: 34, hit: 7, coins: 12, pts: 30, r: 29, mass: 9, steady: true },
+  scorpion: { name: 'Sassy Scorpion', from: 12, maps: ['desert'], native: true, hp: 3.2, speed: 76, hit: 5, coins: 10, pts: 25, r: 26, hop: 3, leap: 360, toss: true },
+  snowman:  { name: 'Snippy Snowman', from: 16, maps: ['snow'], native: true, hp: 4.2, speed: 38, hit: 6, coins: 10, pts: 30, r: 32, mass: 1.6, toss: true,
+    gone: e => { if (S.party) return; const c = spawn('snowball', e.x, e.y); jump(c, 260, -60); } },
+  snowball: { name: 'Snowball',       from: Infinity, native: true, hp: 1.2, speed: 106, hit: 4, coins: 3, pts: 8, r: 18, steady: true },
+  icecube:  { name: 'Frosty Cube',    from: 17, maps: ['snow'], native: true, hp: 4.8, speed: 44, hit: 6, coins: 13, pts: 35, r: 28, mass: 9, steady: true },
 
   // Bosses, one every 5 waves. A mass above 4 means hits can't push them.
   king:   { name: 'King Broccoli', from: Infinity, boss: true, hp: 27, speed: 24, hit: 10, coins: 60, pts: 200, r: 70, mass: 9, gone: bossDown,
@@ -321,14 +404,41 @@ const ENEMIES = {
       S.shake = 0.4; sfx('stomp'); dust(e.x, GROUND, 16);
       S.rings.push({ x: e.x, y: GROUND - 6, r: 120, t: 0.4, len: 0.4 });
       if (e.x < WALL_X + e.r + 60) hurtCastle(6, 380);
-      if (S.enemies.length < 9) for (let i = 0; i < 2; i++) { const m = helper(S.wave > 15 ? 'radish' : 'onion', e.x - 40, e.y - 30); jump(m, 380 + i * 70, -190 - i * 110); }
+      if (S.enemies.length < 9) for (let i = 0; i < (e.rage ? 3 : 2); i++) { const m = helper(S.wave > 15 ? 'radish' : 'onion', e.x - 40, e.y - 30); jump(m, 380 + i * 70, -190 - i * 110); }
     } },
   queen:  { name: 'Queen Beatrice', from: Infinity, boss: true, hp: 27, speed: 20, hit: 8, coins: 90, pts: 300, r: 58, mass: 9, fly: true, gone: bossDown },
   durian: { name: 'Duke Durian', from: Infinity, boss: true, hp: 46, speed: 34, hit: 12, coins: 130, pts: 400, r: 64, mass: 9, gone: bossDown,
-    armor: (e, dmg) => { if (e.state === 'roll') { sfx('clink'); return dmg * 0.3; } return e.dizzy ? dmg * 1.8 : dmg; } }
+    armor: (e, dmg) => { if (e.state === 'roll') { sfx('clink'); return dmg * 0.3; } return e.dizzy ? dmg * 1.8 : dmg; } },
+  walrus: { name: 'General Walrus', from: Infinity, boss: true, hp: 48, speed: 30, hit: 12, coins: 150, pts: 500, r: 66, mass: 9, gone: bossDown,
+    armor: (e, dmg) => e.dizzy ? dmg * 1.7 : dmg },
+
+  // Mini bosses, in the third wave of a map
+  captain:  { name: 'Captain Pinch',     from: Infinity, mini: true, native: true, hp: 15, speed: 38, hit: 8, coins: 30, pts: 90, r: 46, mass: 9, hop: 3, leap: 380 },
+  baroness: { name: 'Baroness Cupcake', from: Infinity, mini: true, native: true, hp: 14, speed: 30, hit: 7, coins: 34, pts: 100, r: 46, mass: 9, steady: true }
 };
-const BOSSES = ['king', 'queen', 'durian'];
+const BOSSES = ['king', 'queen', 'durian', 'walrus'];
+const miniFor = w => w > 5 && w % 5 === 3 ? ['captain', 'baroness'][(Math.floor(w / 5) + 1) % 2] : null;
 const bossFor = w => w % 5 ? null : BOSSES[(w / 5 - 1) % BOSSES.length];
+
+/* The map changes after every boss, then the four go around again */
+const MAPS = { meadow: 'Sunny Meadow', water: 'Seashell Bay', desert: 'Golden Dunes', snow: 'Snowy Peaks' };
+const mapFor = w => Object.keys(MAPS)[Math.floor((w - 1) / 5) % 4];
+const here = () => mapFor(S.wave);
+const WEATHER = {
+  rain:  'Rain: puddles slow grumps down',
+  storm: 'Storm: lightning may zap a grump',
+  fog:   'Fog: they are hard to spot far away',
+  snow:  'Snow: everyone slides on the ice',
+  sand:  'Sandstorm: your fruit blows back a little'
+};
+/* Weather for the five waves of each map: first the early waves, then from wave 21 on */
+const FORECAST = {
+  meadow: [['', '', '', 'rain', ''], ['fog', 'rain', '', 'storm', 'rain']],
+  water:  [['', '', 'fog', 'rain', 'rain'], ['rain', 'fog', 'storm', '', 'rain']],
+  desert: [['', 'sand', '', 'sand', ''], ['sand', '', 'sand', 'storm', '']],
+  snow:   [['snow', '', 'fog', 'snow', 'snow'], ['snow', 'fog', 'snow', 'snow', 'snow']]
+};
+const weatherFor = w => twistFor(w) === 'wind' ? '' : FORECAST[mapFor(w)][w > 20 ? 1 : 0][(w - 1) % 5];
 
 /* Some waves play differently */
 const TWISTS = {
@@ -338,13 +448,13 @@ const TWISTS = {
   sky:    { name: 'Busy skies', tip: 'Everyone is flying' },
   bouncy: { name: 'Bouncy day', tip: 'Low gravity, big jumps' }
 };
-const TWIST_WAVES = { 3: 'coins', 7: 'wind', 8: 'rush', 9: 'sky', 11: 'bouncy', 12: 'coins' };
-const twistFor = w => bossFor(w) ? null : TWIST_WAVES[w] || (w > 12 ? ['wind', 'rush', 'sky', 'bouncy', 'coins'][(w - Math.floor(w / 5)) % 5] : null);
+const TWIST_WAVES = { 3: 'coins', 7: 'wind', 8: 'rush', 9: 'sky', 11: 'bouncy', 12: 'coins', 13: null, 14: 'rush', 16: null, 17: 'coins', 18: null, 19: 'bouncy' };
+const twistFor = w => bossFor(w) ? null : w in TWIST_WAVES ? TWIST_WAVES[w] : (w > 12 ? ['wind', 'rush', 'sky', 'bouncy', 'coins'][(w - Math.floor(w / 5)) % 5] : null);
 const UPGRADES = {
   weapon: { name: 'Berries', base: 25, grow: 1.45,
     text: l => l === 3 ? 'Throw two at a time' : l === 7 ? 'Throw three at a time' : 'Stronger, faster throws' },
   skill:  { name: 'Fruit Rain', base: 40, grow: 1.5,
-    text: l => l ? 'Bigger splash, ready sooner' : 'Unlock a skill that hits everyone' },
+    text: l => l ? 'Stronger, ready sooner' : 'Unlock your special move' },
   wall:   { name: 'Castle wall', base: 20, grow: 1.4, text: () => '30 more wall strength' },
   guard:  { name: 'Defenders', base: 35, grow: 1.55,
     text: l => GUARDS[l] ? GUARDS[l].join : 'Defenders hit harder' }
@@ -368,7 +478,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const pick = list => list[Math.floor(Math.random() * list.length)];
 
 function newGame(level = 'cozy') {
-  S = { level, wave: 1, coins: 0, score: 0, waveScore: 0, hp: 100,
+  S = { hero: Object.hasOwn(HEROES, X.hero) && HEROES[X.hero].from <= X.best ? X.hero : 'koala', sun: 0, level, wave: 1, coins: 0, score: 0, waveScore: 0, hp: 100,
         up: { weapon: 0, skill: 0, wall: 0, guard: 0 } };
   clearField();
 }
@@ -376,7 +486,8 @@ function clearField() {
   Object.assign(S, { queue: [], spawnIn: 0, enemies: [], shots: [], globs: [], treats: [], rain: [], happy: [],
     bits: [], rings: [], loot: [], debris: [], zaps: [], hops: Array.from({ length: 1 + GUARDS.length }, () => ({ y: 0, v: 0 })),
     reload: 0, skillWait: 0, guardWait: GUARDS.map((_, i) => 0.4 + i * 0.3), banner: 0, bannerText: '', bannerSub: '',
-    shake: 0, throwT: 0, endIn: 0, twist: null, wind: 0, twistT: 0, boss: null, party: false, rescued: false, bonusDone: false, waveSize: 0, chatIn: 2.2, splats: [] });
+    shake: 0, throwT: 0, endIn: 0, twist: null, wind: 0, twistT: 0, boss: null, party: false, rescued: false, bonusDone: false, waveSize: 0, chatIn: 3, talkT: 0, hushT: 0, chantT: rand(12, 25), splats: [], weather: '', flash: 0, boltIn: 4,
+    streak: 0, streakT: 0, fever: 0, autoT: 0, gold: false, harm: 0, slowmo: 0, stops: [] });
 }
 const lv = () => LEVELS[S.level];
 const maxHp = () => 100 + 30 * S.up.wall;
@@ -388,15 +499,17 @@ const gravity = () => S.twist === 'bouncy' ? GRAVITY * 0.45 : GRAVITY;
 
 function makeQueue(w) {
   const boss = bossFor(w), twist = twistFor(w);
-  const kinds = Object.keys(ENEMIES).filter(k => ENEMIES[k].from <= w && (twist !== 'sky' || ENEMIES[k].fly));
+  const kinds = Object.keys(ENEMIES).filter(k => ENEMIES[k].from <= w && (ENEMIES[k].maps?.includes(mapFor(w)) ?? true) && (twist !== 'sky' || ENEMIES[k].fly));
   if (boss) return [boss, ...Array.from({ length: Math.min(16, 3 + Math.round(w * 0.6)) }, () => pick(kinds))];
   const fresh = kinds.find(k => ENEMIES[k].from === w);
   const list = Array.from({ length: Math.round(enemyCount(w) * (twist === 'rush' ? 1.35 : twist === 'bouncy' ? 0.75 : 1)) }, () => fresh && Math.random() < 0.25 ? fresh : pick(kinds));
   if (fresh) list[1] = fresh;
+  if (miniFor(w)) list.splice(Math.floor(list.length * 0.55), 0, miniFor(w));
   return list;
 }
 function startWave() {
   clearField();
+  S.gold = !!S.goldNext; S.goldNext = false;
   S.queue = makeQueue(S.wave);
   S.waveSize = S.queue.length;
   S.spawnIn = 1.4;
@@ -404,8 +517,10 @@ function startWave() {
   const fresh = Object.values(ENEMIES).find(e => e.from === S.wave), boss = bossFor(S.wave);
   S.twist = twistFor(S.wave);
   const twist = TWISTS[S.twist];
-  S.bannerText = boss ? ENEMIES[boss].name + '!' : twist ? twist.name : 'Wave ' + S.wave;
-  S.bannerSub = boss ? 'Boss wave' : twist ? twist.tip + (fresh ? '. New: ' + fresh.name : '') : fresh ? 'New: ' + fresh.name : '';
+  S.weather = weatherFor(S.wave);
+  const arrived = S.wave > 1 && S.wave % 5 === 1;
+  S.bannerText = boss ? ENEMIES[boss].name + '!' : arrived ? MAPS[here()] + '!' : twist ? twist.name : 'Wave ' + S.wave;
+  S.bannerSub = [boss && 'Boss wave', miniFor(S.wave) && ENEMIES[miniFor(S.wave)].name + ' is coming', twist?.tip, fresh && 'New: ' + fresh.name, !boss && !twist && WEATHER[S.weather]].filter(Boolean).slice(0, 2).join('. ');
   S.banner = 3;
   sfx(boss ? 'boss' : 'start');
   setMode('play');
@@ -416,7 +531,8 @@ function spawn(kind, x = W + 40, y) {
     hp, max: hp, r: d.r, hurt: 0, slow: 0, squash: 0, bite: 0.5, hopIn: rand(0.5, d.hop || 1), t: 0,
     seed: rand(0, 9), speed: d.speed * rand(0.9, 1.1) };
   e.base = e.y;
-  if (d.toss && S.wave > 1 && Math.random() < 0.38) { e.toss = rand(1.2, 3); e.item = pick(['tomato', 'sock', 'pie']); }
+  if (d.toss && S.wave > 1 && Math.random() < 0.38) { e.toss = rand(1.2, 3); e.item = ammo(); }
+  if (d.shield && S.enemies.filter(o => o.shield > 0).length < 2) e.shield = e.shieldMax = d.shield * enemyHp(S.wave) ** 0.8;
   d.setup?.(e);
   if (d.boss) { S.boss = e; S.shake = 0.3; speak(e, LINES[kind][0], 3); }
   S.enemies.push(e);
@@ -425,11 +541,26 @@ function spawn(kind, x = W + 40, y) {
 /* Helpers called in by a boss are worth 1 coin, so they can't be farmed */
 function helper(kind, x, y) { const e = spawn(kind, x, y); e.free = true; e.toss = null; return e; }
 function bossDown(e) {
-  S.boss = null; S.queue = []; S.globs = []; S.party = true; S.shake = 0.5;
+  S.boss = null; S.queue = []; S.globs = []; S.party = true; S.shake = 0.5; S.slowmo = 1.4;
+  for (let i = 0; i < 70; i++) S.bits.push({ x: rand(WALL_X, W), y: TOP + rand(-160, 60), vx: rand(-40, 40), vy: rand(60, 160), g: 60, t: rand(1.6, 3), color: pick(['#ff8fab', '#ffd34f', '#8fd0ff', '#9be7c4', '#c9b6ff']), r: rand(5, 9), star: i % 2 === 0 });
+  earn('boss'); X.bosses[e.kind] = 1; if (BOSSES.every(b => X.bosses[b])) earn('bosses');
   for (const o of [...S.enemies]) if (o.hp > 0) cheerUp(o);
   for (let i = 0; i < 5; i++) S.rings.push({ x: e.x, y: e.y, r: 90 + i * 60, t: 0.5 + i * 0.12, len: 0.5 + i * 0.12, color: ['#fff', '#ffd34f', '#ff8fab'][i % 3] });
   burst(e.x, e.y, 60, ['#ff8fab', '#ffd166', '#fff', '#9be7c4', '#8fd0ff']);
   sfx('bossdown');
+}
+function weatherStep(dt) {
+  const w = S.weather, calm = S.level === 'cozy';
+  if (w === 'sand') S.wind = -(calm ? 60 : 110) * (0.7 + 0.3 * Math.sin(clock * 0.8));
+  if (w === 'storm') {
+    S.wind = (calm ? 40 : 80) * Math.sin(clock * 0.6);
+    if ((S.boltIn -= dt) <= 0) {
+      S.boltIn = rand(4, 7);
+      const e = pick(S.enemies.filter(e => e.hp > 0 && e.x < W - 40 && !ENEMIES[e.kind].boss).concat(null));
+      if (e) { S.zaps.push({ x: e.x + 40, y: TOP, tx: e.x, ty: e.y, t: 0.35, seed: rand(0, 99) }); hit(e, e.max * 0.4); }
+      S.flash = 0.3; sfx('thunder');
+    }
+  }
 }
 function twistStep(dt) {
   S.twistT += dt;
@@ -439,22 +570,27 @@ function twistStep(dt) {
 }
 
 /* ---------- Rules, one small time step at a time ---------- */
-function update(dt) {
+function moveAim(dt) {
   const kx = (keys.has('right') ? 1 : 0) - (keys.has('left') ? 1 : 0);
   const ky = (keys.has('down') ? 1 : 0) - (keys.has('up') ? 1 : 0);
   aim.x = clamp(aim.x + kx * 680 * dt, WALL_X, W - 10);
   aim.y = clamp(aim.y + ky * 420 * dt, TOP + 20, GROUND);
-
-  for (const k of ['reload', 'skillWait', 'banner', 'shake', 'throwT']) S[k] = Math.max(0, S[k] - dt);
+}
+function update(dt) {
+  moveAim(dt);
+  for (const k of ['reload', 'skillWait', 'banner', 'shake', 'throwT', 'flash', 'streakT', 'fever']) S[k] = Math.max(0, S[k] - dt);
+  if (!S.streakT) S.streak = 0;
+  S.cheerT = Math.max(0, (S.cheerT || 0) - dt);
   if ((holding || keys.has('fire')) && !S.reload) throwBerries();
 
   if (S.queue.length && (S.spawnIn -= dt) <= 0) {
     spawn(S.queue.shift());
     S.spawnIn = Math.max(lv().minGap, lv().start - lv().gap * S.wave) * rand(0.75, 1.25) * (S.twist === 'rush' ? 0.6 : S.boss ? 2.6 : 1);
   }
-  twistStep(dt);
+  twistStep(dt); weatherStep(dt);
   for (const e of S.enemies) if (e.hp > 0) stepEnemy(e, dt);
   for (let i = 0; i < Math.min(S.up.guard, GUARDS.length); i++) if ((S.guardWait[i] -= dt) <= 0) guardThrow(i);
+  carrotParty(dt);
   stepShots(dt);
   chatter(dt);
   stepExtras(dt);
@@ -484,7 +620,7 @@ const BRAINS = {
   king(e, d, dt, pace, near) {
     if (!e.air) {
       e.act = (e.act ?? 2.4) - dt;
-      if (e.act <= 0) { const small = Math.random() < 0.3; e.act = small ? rand(0.7, 1.1) : rand(2.4, 4.2); return jump(e, small ? rand(260, 360) : near ? 480 : rand(540, 700), near ? 0 : rand(-230, -80)); }
+      if (e.act <= 0) { const small = Math.random() < 0.3; e.act = (small ? rand(0.7, 1.1) : rand(2.4, 4.2)) * (e.rage ? 0.62 : 1); return jump(e, small ? rand(260, 360) : near ? 480 : rand(540, 700), near ? 0 : rand(-230, -80)); }
       if (e.act < 0.6) { e.squash = 0.2; return tumble(e, dt, 0); }
       if (near) nibble(e, d, dt);
     }
@@ -494,7 +630,7 @@ const BRAINS = {
   queen(e, d, dt) {
     const home = Math.max(530, W - 200 - e.t * 22);
     e.act = (e.act ?? 2.5) - dt; e.call = (e.call ?? 5) - dt;
-    if (e.act <= 0) { e.act = rand(2.4, 3.2); for (let i = 0; i < 3; i++) throwAt(e, 'honey', 1.1 + i * 0.32); sfx('toss'); }
+    if (e.act <= 0) { e.act = rand(2.4, 3.2); for (let i = 0; i < (e.rage ? 5 : 3); i++) throwAt(e, 'honey', 1.1 + i * 0.32); sfx('toss'); }
     if (e.call <= 0) { e.call = 8; speak(e, pick(LINES.queen)); if (S.enemies.length < 9) for (const o of [-60, 60]) helper('bee', e.x - 30, clamp(e.y + o, 90, 380)); }
     if (e.t > (e.driftEnd ?? 0)) { e.driftEnd = e.t + rand(0.9, 2.4); e.driftX = rand(-90, 110); e.driftY = rand(20, 360); }
     glide(e, dt, (home + e.driftX - e.x) * 1.4, 225 + (e.driftY - 225) * 0.75 + Math.sin(e.t * 1.7) * 35);
@@ -516,9 +652,50 @@ const BRAINS = {
       if (e.x <= WALL_X + e.r + 4) { hurtCastle(13, 380); S.shake = 0.45; sfx('stomp'); jump(e, 500, 310); e.state = 'bounce'; }
       return;
     }
-    if (e.state === 'bounce') { e.turn += dt * 8; tumble(e, dt, 0); if (!e.air) { e.state = 'dizzy'; e.dizzy = true; e.turn = 0; e.act = 3; } return; }
+    if (e.state === 'bounce') { e.turn += dt * 8; tumble(e, dt, 0); if (!e.air) { e.turn = 0; e.again = e.rage && !e.again; if (e.again) { e.state = 'wind'; e.act = 0.6; } else { e.state = 'dizzy'; e.dizzy = true; e.act = 3; } } return; }
     if (e.act <= 0) { e.state = 'walk'; e.dizzy = false; e.act = rand(2, 3); }
     tumble(e, dt, 0);
+  },
+  // Marches, hurls snowballs, or slides on its belly into the wall and then needs a rest
+  walrus(e, d, dt, pace, near) {
+    e.state ??= 'march'; e.act = (e.act ?? 2.4) - dt; e.shiver = e.state === 'ready';
+    if (e.state === 'march') {
+      if (e.act <= 0) {
+        if (Math.random() < 0.45 || near) { e.state = 'ready'; e.act = 0.9; speak(e, LINES.walrus[1], 1.6); }
+        else { e.act = rand(2, 3) * (e.rage ? 0.7 : 1); for (let i = 0; i < (e.rage ? 5 : 3); i++) throwAt(e, 'snow', 1 + i * 0.24); speak(e, LINES.walrus[2], 1.6); sfx('toss'); return jump(e, 260, 0); }
+      }
+      if (near && !e.air) nibble(e, d, dt);
+      return tumble(e, dt, near ? 0 : -pace);
+    }
+    if (e.state === 'ready') { if (e.act <= 0) { e.state = 'slide'; sfx('rain'); } return tumble(e, dt, 30); }
+    if (e.state === 'slide') {
+      e.turn = -0.4; if (Math.random() < 0.5) dust(e.x + 40, GROUND, 1);
+      tumble(e, dt, e.rage ? -560 : -440);
+      if (e.x > WALL_X + e.r + 4) return;
+      hurtCastle(11, 380); S.shake = 0.45; sfx('stomp'); e.turn = 0; e.state = 'rest'; e.act = 2.8;
+      if (e.rage && S.enemies.length < 9) for (const x of [90, 150]) helper('snowball', e.x + x, GROUND - 60);
+      return jump(e, 420, 300);
+    }
+    e.dizzy = !e.air;
+    if (e.act <= 0 && !e.air) { e.state = 'march'; e.dizzy = false; e.act = rand(1.8, 2.8); }
+    tumble(e, dt, 0);
+  },
+  // Throws three things at once
+  captain(e, d, dt, pace, near) {
+    e.act = (e.act ?? 1.5) - dt;
+    if (e.act <= 0 && e.x < RANGE) { e.act = rand(2.8, 4); for (let i = 0; i < 3; i++) throwAt(e, ammo(), 1 + i * 0.25); speak(e, pick(LINES.captain), 1.8); sfx('toss'); if (!e.air) return jump(e, 300, 40); }
+    walk(e, d, dt, pace, near);
+  },
+  // Gives the grump next to her a shield of frosting
+  baroness(e, d, dt, pace, near) {
+    e.act = (e.act ?? 2) - dt;
+    if (e.act <= 0 && e.x < W - 60) {
+      e.act = 7;
+      const o = S.enemies.filter(o => o !== e && o.hp > 0 && !(o.shield > 0) && !ENEMIES[o.kind].boss).sort((a, b) => Math.abs(a.x - e.x) - Math.abs(b.x - e.x))[0];
+      if (o) { o.shield = o.shieldMax = 1.2 * enemyHp(S.wave) ** 0.8; o.ping = 0.3; speak(e, LINES.baroness[0], 2); sfx('buy'); }
+      if (e.x < RANGE) throwAt(e, 'pie', 1.2);
+    }
+    walk(e, d, dt, pace, near);
   },
   // Cheers on nearby grumps, which heals them. Never heals other mushrooms, and each grump only every 3 seconds,
   // or a group of mushrooms would be impossible to beat.
@@ -533,13 +710,22 @@ const BRAINS = {
     walk(e, d, dt, pace, near);
   }
 };
+/* Every boss gets cross at half health: a moment when nothing hurts it, then a faster, trickier fight */
+function roundTwo(e, d) {
+  e.rage = true; e.guard = 1.1; e.speed *= 1.25; S.shake = 0.4; sfx('boss');
+  S.bannerText = d.name + ' is cross!'; S.bannerSub = 'Round two'; S.banner = 2.4;
+  for (let i = 0; i < 3; i++) S.rings.push({ x: e.x, y: e.y, r: 90 + i * 45, t: 0.4 + i * 0.1, len: 0.4 + i * 0.1, color: '#ff6b7d' });
+}
 function stepEnemy(e, dt) {
   const d = ENEMIES[e.kind];
   e.t += dt;
-  e.hurt = Math.max(0, e.hurt - dt);
+  e.hurt = Math.max(0, e.hurt - dt); e.ping = Math.max(0, (e.ping || 0) - dt);
   e.slow = Math.max(0, e.slow - dt);
   e.squash *= 1 - Math.min(1, dt * 9);
-  const pace = e.speed * HURRY * (d.boss && e.x > RANGE ? 2.5 : 1) * (e.slow ? 0.5 : 1), near = e.x <= WALL_X + e.r + (d.reach || 5);
+  if (d.boss && !e.rage && e.hp < e.max * 0.5) roundTwo(e, d);
+  e.guard = Math.max(0, (e.guard || 0) - dt);
+  if (e.frozen > 0) { e.frozen -= dt; if (d.fly) e.vx = e.vy = 0; else tumble(e, dt, 0); return; }
+  const pace = e.speed * HURRY * (d.boss && e.x > RANGE ? 2.5 : 1) * (e.slow ? 0.5 : 1) * (!d.fly && !d.boss && ['rain', 'storm', 'snow'].includes(S.weather) ? 0.9 : 1), near = e.x <= WALL_X + e.r + (d.reach || 5);
   if (e.toss != null && !e.air && e.x < RANGE - 70 && e.x > WALL_X + 120) {
     e.toss -= dt;
     if (e.toss <= 0) toss(e);
@@ -549,8 +735,8 @@ function stepEnemy(e, dt) {
 }
 function toss(e) {
   throwAt(e, e.item);
-  if (Math.random() < 0.5) speak(e, pick(THROW_LINES));
-  e.item = pick(['tomato', 'sock', 'pie']);
+  if (Math.random() < 0.25) speak(e, pick(THROW_LINES));
+  e.item = ammo();
   e.toss = rand(3.4, 5.6);
   sfx('toss');
 }
@@ -558,17 +744,26 @@ function throwAt(e, kind, time = rand(1, 1.4)) {
   const y = e.y - e.r - 14, tx = WALL_X - 30, ty = rand(300, 420);
   S.globs.push({ kind, dmg: ITEMS[kind].dmg, x: e.x, y, vx: (tx - e.x) / time, vy: (ty - y) / time - 190 * time, r: kind === 'pie' ? 16 : 13, spin: 0 });
 }
-/* What the grumps say */
-function speak(e, text, time = 2.3) { e.say = text; e.sayT = time; }
+/* What the grumps say. Kept quiet on purpose: at most two talk at once, with a pause after each line,
+   and bosses wait at least 6 seconds between lines. CHAT = quiet seconds between lines, and between group chants. */
+const CHAT = { gap: [5, 9], chant: [28, 45] };
+const talking = () => S.enemies.filter(e => e.say).length + S.happy.filter(h => h.say).length;
+function speak(e, text, time = 2.3, group = false) {
+  const d = ENEMIES[e.kind], big = d.boss || d.mini;
+  if (big ? S.talkT < (e.nextSay ?? 0) : !group && (talking() > 1 || S.talkT < S.hushT)) return;
+  e.say = text; e.sayT = time; e.nextSay = S.talkT + 6; S.hushT = S.talkT + 3;
+}
 function chatter(dt) {
+  S.talkT += dt;
   for (const e of S.enemies) if (e.say && (e.sayT -= dt) <= 0) e.say = '';
   if ((S.chatIn -= dt) > 0) return;
-  S.chatIn = rand(2.4, 4.4);
+  S.chatIn = rand(...CHAT.gap);
   const quiet = S.enemies.filter(e => e.hp > 0 && !e.say && e.x < W - 60 && e.x > WALL_X + 40).sort((a, b) => a.x - b.x);
   if (!quiet.length) return;
-  if (quiet.length > 3 && Math.random() < 0.35) {
+  if (quiet.length > 3 && S.talkT > S.chantT) {
+    S.chantT = S.talkT + rand(...CHAT.chant);
     const text = pick(GROUP_CHANTS);
-    for (const e of quiet.slice(0, 4)) { speak(e, text, 1.8); if (!e.air && !ENEMIES[e.kind].fly) jump(e, 190, 0); }
+    for (const e of quiet.slice(0, 3)) { speak(e, text, 1.8, true); if (!e.air && !ENEMIES[e.kind].fly) jump(e, 190, 0); }
     sfx('chant');
   } else { const e = pick(quiet); speak(e, pick(LINES[e.kind] && Math.random() < 0.4 ? LINES[e.kind] : CHANTS)); }
 }
@@ -596,7 +791,8 @@ function flip(e) { e.spin = (Math.random() < 0.7 ? -1 : 1) * 6.283 / (2 * Math.a
 function walk(e, d, dt, pace, near) {
   if (e.spin) { e.turn += e.spin * dt; if (!e.air || Math.abs(e.turn) >= 6.283) e.spin = e.turn = 0; }
   if (near) { if (!e.air) nibble(e, d, dt); return tumble(e, dt, 0); }
-  if (!e.air && e.x < W - 10) {
+  if (e.kind === 'snowball') e.turn = (e.turn || 0) - Math.abs(e.vx) * dt / e.r;
+  if (!e.air && e.x < W - 10 && !d.steady) {
     const fresh = nextMove(e, WALKS);
     if (fresh && e.move === 'leap') jump(e, rand(400, 620), -pace * rand(1.2, 2.6));
     else if (fresh && e.move === 'flip') { jump(e, rand(430, 580), -pace * rand(1, 2)); flip(e); }
@@ -632,7 +828,7 @@ function jump(e, up, vx) { e.air = true; e.vy = -up; e.vx = vx; e.squash = -0.18
 /* Ground movement: gravity, landing bounces and bumping into the wall */
 function tumble(e, dt, want) {
   if (e.air) e.vy += gravity() * dt;
-  else e.vx += (want - e.vx) * Math.min(1, dt * 8);
+  else e.vx += (want - e.vx) * Math.min(1, dt * (S.weather === 'snow' && !ENEMIES[e.kind].boss ? 2.5 : 8)); // slippery in the snow
   e.x = Math.min(W + 60, e.x + e.vx * dt);
   e.y += e.vy * dt;
   const floor = GROUND - e.r + 4, wall = WALL_X + e.r;
@@ -646,7 +842,7 @@ function tumble(e, dt, want) {
       ENEMIES[e.kind].land?.(e, hard);
     } else e.vy = 0;
   }
-  if (e.x < wall) { e.x = wall; if (e.vx < 0) e.vx = e.air ? -e.vx * 0.35 : 0; }
+  if (e.x < wall) { e.x = wall; e.vx = Math.max(0, e.vx); } // stops at the wall, no bouncing back
 }
 /* Air movement: a soft spring toward the height it wants, so hits push it around */
 function glide(e, dt, want, ty) {
@@ -665,7 +861,7 @@ function nibble(e, d, dt) {
 }
 function hurtCastle(base, y) {
   const dmg = Math.max(1, Math.round(base * (1 + lv().bite * (S.wave - 1))));
-  S.hp = Math.max(0, S.hp - dmg);
+  S.hp = Math.max(0, S.hp - dmg); S.harm += dmg;
   S.shake = Math.max(S.shake, 0.18);
   sfx('ouch');
   say(WALL_X - 6, clamp(y - 20, 230, 430), '-' + dmg, '#a11d4b');
@@ -680,17 +876,16 @@ function lob(x, y, tx, ty, speed, dmg, kind, more) {
   return s;
 }
 function throwBerries() {
-  const l = S.up.weapon, n = l >= 8 ? 3 : l >= 4 ? 2 : 1;
+  const l = S.up.weapon, n = l >= 8 ? 3 : l >= 4 ? 2 : 1, h = hero();
   const a = Math.atan2(aim.y - HERO.y, aim.x - HERO.x) + Math.PI / 2;
   for (let i = 0; i < n; i++) {
     const off = (i - (n - 1) / 2) * 34;
-    lob(HERO.x + 26, HERO.y - 4, aim.x + Math.cos(a) * off, aim.y + Math.sin(a) * off, 820, 1 + 0.35 * l, 'berry');
+    lob(HERO.x + 26, HERO.y - 4, aim.x + Math.cos(a) * off, aim.y + Math.sin(a) * off, h.speed, (1 + 0.35 * l) * h.dmg * (S.gold ? 1.5 : 1), h.kind, { mine: true, splash: h.splash });
   }
-  S.reload = 0.4 * 0.95 ** l;
+  S.reload = 0.4 * 0.95 ** l * h.rate * (S.fever ? 0.55 : 1);
   S.throwT = 0.18;
   sfx('throw');
-}
-function guardThrow(i) {
+}function guardThrow(i) {
   const g = GUARDS[i];
   const near = S.enemies.filter(e => e.hp > 0 && e.x < RANGE).sort((a, b) => a.x - b.x);
   const e = near.find(e => g.likes && (g.likes === 'fly') === !!ENEMIES[e.kind].fly) || near[0];
@@ -706,8 +901,28 @@ function useSkill() {
   S.skillWait = skillTime();
   S.hops[0].v = -330;
   sfx('rain');
+  if (S.hero === 'bunny') { S.autoT = 3.2; return; }
+  if (S.hero === 'fox') {
+    for (const e of [...S.enemies]) {
+      S.rings.push({ x: e.x, y: e.y, r: e.r * 2, t: 0.5, len: 0.5, color: '#a8e4ff' });
+      if (ENEMIES[e.kind].boss) e.slow = 4; else e.frozen = 2 + 0.15 * S.up.skill;
+      hit(e, 1.4 + 1.1 * S.up.skill, 1.6);
+    }
+    return;
+  }
   for (const e of S.enemies) S.rain.push({ x: e.x, y: TOP + rand(-60, 20), e, dmg: 2.5 + 1.8 * S.up.skill, n: S.rain.length });
   for (let i = 0; i < 22; i++) S.rain.push({ x: rand(WALL_X + 30, W), y: TOP + rand(-300, 0), n: i });
+}
+/* Bunny's Carrot Party: a stream of carrots that find grumps by themselves */
+function carrotParty(dt) {
+  if (!S.autoT) return;
+  S.autoT = Math.max(0, S.autoT - dt);
+  if ((S.autoNext = (S.autoNext || 0) - dt) > 0) return;
+  S.autoNext = 0.07; S.throwT = 0.18;
+  const e = pick(S.enemies.filter(e => e.hp > 0 && e.x < W).concat([])); if (!e) return;
+  const time = Math.hypot(e.x - HERO.x, e.y - HERO.y) / 1050;
+  lob(HERO.x + 26, HERO.y - 4, Math.max(WALL_X + e.r, e.x + e.vx * time), e.y, 1050, 0.7 + 0.42 * S.up.skill, 'carrot');
+  sfx('throw');
 }
 function stepShots(dt) {
   for (const s of S.shots) {
@@ -717,12 +932,19 @@ function stepShots(dt) {
     const near = (o, r) => Math.hypot(o.x - s.x, o.y - s.y) < r + 13;
     const glob = S.globs.find(g => !g.dead && near(g, g.r));
     if (glob) { glob.dead = s.dead = true; burst(glob.x, glob.y, 10, ITEMS[glob.kind].colors); S.score += 5; say(glob.x, glob.y - 16, 'Nice!', '#1f8a5a'); sfx('bop'); continue; }
+    if (s.mine && !s.sunny && !now().stars && Math.hypot(s.x - (W - 130), s.y - (TOP + 128)) < 62) { s.sunny = true; tickleSun(s); }
     const treat = S.treats.find(t => !t.dead && near(t, 18));
     if (treat) { treat.dead = true; collect(treat); }
     const e = S.enemies.find(e => e.hp > 0 && e !== s.last && near(e, e.r));
     if (e) {
       if (s.slow) e.slow = Math.max(e.slow, s.slow);
-      hit(e, s.dmg);
+      const lucky = s.mine && Math.random() < 0.1;
+      if (lucky) { say(e.x, e.y - e.r - 26, 'Big hit!', '#d6336c'); sfx('big'); S.shake = Math.max(S.shake, 0.1); }
+      hit(e, s.dmg * (lucky ? 2 : 1));
+      if (s.splash) {
+        S.rings.push({ x: s.x, y: s.y, r: s.splash, t: 0.3, len: 0.3, color: '#9be7a0' }); burst(s.x, s.y, 10, SPLAT.melon);
+        for (const o of [...S.enemies]) if (o !== e && o.hp > 0 && Math.hypot(o.x - s.x, o.y - s.y) < s.splash + o.r * 0.5) hit(o, s.dmg * 0.6);
+      }
       s.dead = true;
       if (s.hops > 0) {
         const next = S.enemies.filter(o => o.hp > 0 && o !== e && Math.hypot(o.x - e.x, o.y - e.y) < 260)
@@ -732,6 +954,7 @@ function stepShots(dt) {
       continue;
     }
     if (s.y > GROUND - 2 && s.vy > 0) {
+      if (s.splash) s.bounces = 0;
       s.y = GROUND - 2;
       if (s.bounces-- > 0) { s.vy *= -0.5; s.vx *= 0.75; s.last = null; dust(s.x, GROUND, 2); }
       else { s.dead = true; burst(s.x, s.y, 5, SPLAT[s.kind] || SPLAT.berry); }
@@ -763,32 +986,63 @@ function stepShots(dt) {
   }
   S.rain = S.rain.filter(r => !r.dead);
 }
-const SPLAT = { berry: ['#ef476f', '#ffb3c6'], penguin: ['#dff5ff', '#fff'], otter: ['#ffb3c6', '#fff'], dolphin: ['#58b4f0', '#d9f1ff'], pineapple: ['#ffc93c', '#fff1b8'] };
+const SPLAT = { carrot: ['#ff9f1c', '#7ccf6f'], melon: ['#ff6f7f', '#7ccf6f', '#fff'], berry: ['#ef476f', '#ffb3c6'], penguin: ['#dff5ff', '#fff'], otter: ['#ffb3c6', '#fff'], dolphin: ['#58b4f0', '#d9f1ff'], pineapple: ['#ffc93c', '#fff1b8'] };
 
+/* A shield bubble covers its owner and everyone close by, until enough hits (or one big one) pop it */
+const SHIELD_R = 125;
+const shieldOver = e => ENEMIES[e.kind].boss ? null : S.enemies.find(o => o.shield > 0 && o.hp > 0 && (o === e || Math.hypot(o.x - e.x, o.y - e.y) < SHIELD_R));
+function hitShield(o, dmg, kick) {
+  o.shield = kick > 1 ? 0 : o.shield - dmg; o.ping = 0.2; sfx('clink');
+  if (o.shield > 0) return;
+  o.shield = 0; sfx('crack'); say(o.x, o.y - 70, 'Shield popped!', '#1f6fa8');
+  S.rings.push({ x: o.x, y: o.y, r: SHIELD_R, t: 0.4, len: 0.4, color: '#8fd8ff' });
+  burst(o.x, o.y, 18, ['#8fd8ff', '#fff', '#c9f0ff']);
+}
 function hit(e, dmg, kick = 1) {
-  const d = ENEMIES[e.kind];
+  const d = ENEMIES[e.kind], cover = shieldOver(e);
+  if (cover) return hitShield(cover, dmg, kick);
+  if (e.guard) { sfx('clink'); return; }
   if (d.armor) dmg = d.armor(e, dmg, kick);
-  e.hp -= dmg; e.hurt = 0.22;
+  e.hp -= dmg; e.hurt = 0.22; d.struck?.(e);
   burst(e.x - e.r * 0.5, e.y, 5, ['#ff8fab', '#ffd166', '#fff']);
   S.rings.push({ x: e.x - e.r * 0.4, y: e.y, r: 16, t: 0.2, len: 0.2 });
   if ((d.mass || 1) < 4) {
-    const push = clamp(dmg / e.max * 1.6, 0.15, 1) * kick / (d.mass || 1);
+    const push = clamp(dmg / e.max * 1.6, 0.15, 1) * kick * PUSH / (d.mass || 1);
     if (d.fly) { e.vx += 130 * push; e.vy -= 90 * push; }
+    else if (e.air && e.vx < 0) { e.vx = 0; e.vy = Math.max(0, e.vy); e.squash = 0.18; } // hit mid-leap: stops and drops straight down
     else { e.air = true; e.vy = Math.min(e.vy, -150 * push); e.vx = Math.max(e.vx, 0) * 0.5 + 95 * push; }
   }
   sfx(e.hp > 0 ? 'bop' : 'cheer');
   if (e.hp <= 0) cheerUp(e);
 }
+/* Cheering up grumps quickly builds a streak. Every 10 in a row starts Berry Fever: double-speed throwing. */
+const PRAISE = { 3: 'Sweet!', 6: 'Super!', 10: 'Berry Fever!', 15: 'Amazing!', 20: 'Berry Fever!', 25: 'Unstoppable!', 30: 'LEGENDARY!' };
+function addStreak(e) {
+  S.streak++; S.streakT = lv().streak;
+  const word = PRAISE[S.streak] || (S.streak > 30 && S.streak % 10 === 0 ? 'LEGENDARY!' : '');
+  if (!word) return;
+  const bonus = Math.min(30, S.streak);
+  S.coins += bonus; S.cheerText = word; S.cheerSub = `${S.streak} in a row, +${bonus} coins`; S.cheerT = 1.6;
+  burst(e.x, e.y, 26, ['#ffd34f', '#ff8fab', '#8fd0ff', '#9be7c4', '#fff']); sfx('streak');
+  if (S.streak % 10 === 0) { S.fever = 6; sfx('fever'); }
+  if (S.streak >= 5) earn('roll'); if (S.streak >= 10) earn('fever'); if (S.streak >= 20) earn('twenty');
+}
+/* A little secret: the sun is ticklish */
+function tickleSun(s) {
+  S.sun++; burst(s.x, s.y, 14, ['#ffd34f', '#fff3b8', '#ff9f1c']); say(s.x - 20, s.y + 60, ['Hee hee!', 'Ha ha ha!', 'Stop, that tickles!'][S.sun - 1] || 'Hee hee!', '#a35a00'); sfx('bop');
+  if (S.sun === 3) { S.coins += 30; for (let i = 0; i < 8; i++) S.loot.push({ x: s.x, y: s.y, vx: rand(-160, 160), vy: rand(-260, -60), t: 0 }); earn('sun'); }
+}
 function cheerUp(e) {
   const d = ENEMIES[e.kind], coins = e.free ? 1 : d.coins;
   e.hp = 0;
   S.coins += coins; S.score += d.pts;
+  addStreak(e); meet(e);
   say(e.x, e.y - e.r - 12, '+' + coins, '#7a4b00');
   burst(e.x, e.y, 12, ['#ff8fab', '#ffd166', '#fff', '#9be7c4']);
   S.rings.push({ x: e.x, y: e.y, r: e.r * 1.7, t: 0.35, len: 0.35 });
   for (let i = 0; i < Math.min(12, 1 + coins / 4); i++) S.loot.push({ x: e.x, y: e.y, vx: rand(-120, 120), vy: rand(-380, -200), t: 0 });
-  const thanks = Math.random() < 0.22 || d.boss ? pick(HAPPY_LINES) : '';
-  S.happy.push({ say: thanks, look: d.joy || e.look, x: e.x, y: e.y, vy: -230, r: e.r, seed: e.seed, t: 0 });
+  const thanks = d.boss || Math.random() < 0.1 && !talking() ? pick(HAPPY_LINES) : '';
+  S.happy.push({ say: thanks, look: dressed(e, d.joy), x: e.x, y: e.y, vy: -230, r: e.r, seed: e.seed, t: 0 });
   d.gone?.(e);
 }
 function collect(t) {
@@ -842,24 +1096,128 @@ function dust(x, y, n) {
 const say = (x, y, text, color) => S.bits.push({ x, y, vx: 0, vy: -42, t: 0.9, text, color });
 
 function winWave() {
-  const bonus = 15 + 5 * S.wave;
-  S.coins += bonus;
+  const w = S.wave, perfect = !S.harm, bonus = 15 + 5 * w, extra = perfect ? 5 + 2 * w : 0;
+  S.coins += bonus + extra;
   S.wave++; S.falls = 0;
   S.hp = maxHp();
   sfx('win');
-  openShop('Wave ' + (S.wave - 1) + ' complete!', 'You earned a ' + bonus + ' coin bonus, and the wall is fixed up as good as new.');
+  if (perfect && w > 3) earn('perfect');
+  reach(S.wave);
+  S.report = ['Wave ' + w + ' complete!', perfect ? `Perfect, not a scratch! You earned ${bonus} coins plus ${extra} extra.` : `You earned a ${bonus} coin bonus, and the wall is fixed up as good as new.`];
+  S.stops = [w > 2 && [0, 3].includes(w % 5) && 'chest', w % 4 === 2 && 'pop'].filter(Boolean);
+  save();
+  nextStop();
+}
+/* What happens between waves: sometimes a treasure chest, sometimes a balloon party, always the shop */
+function nextStop() {
+  const stop = S.stops.shift();
+  if (stop === 'chest') openChests(); else if (stop === 'pop') openPop(); else openShop(...S.report);
+}
+
+/* ---------- Treasure chests: pick one of three, and every one holds something good ---------- */
+const PRIZES = {
+  coins:   () => { const n = 25 + 6 * S.wave; S.coins += n; return ['+' + n + ' coins', () => { for (const [x, y] of [[-24, 8], [0, -6], [24, 8], [-12, 20], [12, 20]]) { oval(x, y, 15, 15, '#e08e0b'); oval(x, y, 11, 11, '#ffd34f'); } }]; },
+  upgrade: () => { const k = pick(Object.keys(UPGRADES)); S.up[k]++; S.hp = maxHp(); return ['Free upgrade: ' + upName(k), () => SHOP_ART[k](S.up[k])]; },
+  gold:    () => { S.goldNext = true; return ['Golden fruit next wave: 50% stronger', () => { ctx.shadowColor = '#ffb627'; ctx.shadowBlur = 26; fruit(hero().kind, 0, 4, 0, 3); ctx.shadowBlur = 0; }]; }
+};
+let chestOpen = false;
+function openChests() {
+  chestOpen = false;
+  $('chestTitle').textContent = 'Treasure!';
+  $('chestText').textContent = 'You found three chests. Pick one!';
+  [...$('chests').children].forEach((b, i) => { b.className = ''; b.disabled = false; b.lastChild.textContent = 'Chest ' + (i + 1); icon(b.firstChild, () => chestArt(i, false)); });
+  $('bChest').style.visibility = 'hidden';
+  sfx('frenzy');
+  setMode('chest');
+}
+function openChest(i) {
+  if (mode !== 'chest' || chestOpen) return;
+  chestOpen = true;
+  const [text, art] = PRIZES[pick(Object.keys(PRIZES))]();
+  [...$('chests').children].forEach((b, j) => { b.className = j === i ? 'won' : 'gone'; b.disabled = j !== i; });
+  const b = $('chests').children[i];
+  b.lastChild.textContent = text; icon(b.firstChild, () => { chestArt(i, true); ctx.save(); ctx.translate(0, -14); ctx.scale(0.62, 0.62); art(); ctx.restore(); });
+  $('chestText').textContent = 'Lovely! It is all yours.';
+  $('bChest').style.visibility = ''; $('bChest').focus({ preventScroll: true });
+  if (++X.chests >= 5) earn('chests');
+  sfx('chest'); save(); saveExtras(); hud();
+}
+function chestArt(i, open) {
+  const c = ['#e8604c', '#58a6e8', '#8a6bd0'][i], ink = '#4a2545';
+  if (open) { oval(0, -6, 50, 40, 'rgb(255 226 122 / .6)'); box(-42, -38, 84, 24, 12, ink); box(-38, -34, 76, 16, 9, c); }
+  box(-44, open ? 4 : -8, 88, open ? 44 : 56, 9, ink); box(-40, open ? 8 : -4, 80, open ? 36 : 48, 6, c);
+  if (!open) { shape(ink, () => { ctx.moveTo(-44, 0); ctx.bezierCurveTo(-44, -48, 44, -48, 44, 0); }); shape(c, () => { ctx.moveTo(-40, -3); ctx.bezierCurveTo(-40, -42, 40, -42, 40, -3); }); box(-40, -4, 80, 6, 0, '#ffd34f'); }
+  for (const x of [-30, 22]) box(x, open ? 8 : -2, 8, open ? 36 : 46, 2, '#ffd34f');
+  oval(0, open ? 24 : 6, 11, 11, ink); oval(0, open ? 24 : 6, 8, 8, '#ffe27a'); oval(0, open ? 24 : 5, 2.6, 3.6, ink);
+}
+
+/* ---------- Balloon party: pop as many as you can ---------- */
+const BALLOONS = {
+  pink: { c: ['#ff9dbb', '#e8447e'], n: 1 }, blue: { c: ['#9ad6ff', '#3f8fd8'], n: 1 }, green: { c: ['#a8ecb0', '#43a85f'], n: 1 },
+  gold: { c: ['#fff0a0', '#f4a514'], n: 5 }, storm: { c: ['#aab4d8', '#5d6590'], n: 0 }
+};
+let P = null;
+function openPop() {
+  clearField();
+  P = { time: 15, list: [], next: 0.3, popped: 0, combo: 0, best: 0, coins: 0, over: 0, keys: false };
+  S.bannerText = 'Balloon Party!'; S.bannerSub = 'Tap to pop. Skip the grumpy clouds!'; S.banner = 2.6;
+  sfx('frenzy');
+  setMode('pop');
+}
+function stepPop(dt) {
+  moveAim(dt); stepExtras(dt);
+  for (const k of ['banner', 'shake', 'throwT']) S[k] = Math.max(0, S[k] - dt);
+  if (P.over) { if ((P.over -= dt) <= 0) { P = null; clearField(); nextStop(); } return; }
+  P.time -= dt;
+  if ((P.next -= dt) <= 0) {
+    P.next = 0.24 + P.time * 0.016; // faster and faster
+    const roll = Math.random(), kind = roll < 0.1 ? 'gold' : roll < 0.26 ? 'storm' : pick(['pink', 'blue', 'green']);
+    P.list.push({ kind, x: rand(WALL_X + 80, W - 70), y: H + 50, vy: rand(150, 250) * (kind === 'gold' ? 1.35 : 1), seed: rand(0, 6) });
+  }
+  for (const b of P.list) { b.y -= b.vy * dt; b.x += Math.sin(clock * 2.2 + b.seed) * 26 * dt; }
+  P.list = P.list.filter(b => b.y > TOP - 60);
+  if (P.time <= 0) {
+    P.time = 0; P.over = 2; S.coins += P.coins; P.list.forEach(b => burst(b.x, b.y, 8, BALLOONS[b.kind].c)); P.list = [];
+    S.bannerText = `${P.popped} popped!`; S.bannerSub = `+${P.coins} coins`; S.banner = 2.6; S.hops.forEach((h, i) => { h.v = -300 - i * 25; });
+    if (P.popped >= 20) earn('balloons');
+    save(); sfx('win');
+  }
+}
+function popAt(x, y) {
+  if (P.over) return;
+  S.throwT = 0.15;
+  const near = P.list.map(b => [Math.hypot(b.x - x, (b.y - y) * 0.85), b]).filter(([d]) => d < 58).sort((a, b) => a[0] - b[0])[0];
+  if (!near) { P.combo = 0; S.rings.push({ x, y, r: 16, t: 0.2, len: 0.2 }); return; }
+  const b = near[1], t = BALLOONS[b.kind];
+  P.list.splice(P.list.indexOf(b), 1);
+  if (b.kind === 'storm') { P.combo = 0; P.time = Math.max(0.1, P.time - 1); say(b.x, b.y, '-1 second', '#4b5080'); burst(b.x, b.y, 10, t.c); sfx('nope'); return; }
+  P.popped++; P.combo++;
+  const n = t.n * (1 + Math.min(2, Math.floor(P.combo / 6))) + (b.kind === 'gold' ? Math.floor(S.wave / 5) : 0);
+  P.coins += n;
+  say(b.x, b.y - 10, '+' + n + (P.combo > 1 && P.combo % 6 === 0 ? ' Combo!' : ''), '#7a4b00'); burst(b.x, b.y, 14, [...t.c, '#fff']);
+  S.rings.push({ x: b.x, y: b.y, r: 40, t: 0.25, len: 0.25 }); sfx('balloon');
+}
+function drawPop() {
+  for (const b of P.list) {
+    const t = BALLOONS[b.kind], w = Math.sin(clock * 3 + b.seed) * 5;
+    curve('rgb(74 37 69 / .6)', 2.5, () => { ctx.moveTo(b.x, b.y + 42); ctx.quadraticCurveTo(b.x + w * 2, b.y + 62, b.x - w, b.y + 86); });
+    shape(OUTLINE, () => { ctx.moveTo(b.x - 9, b.y + 49); ctx.lineTo(b.x, b.y + 34); ctx.lineTo(b.x + 9, b.y + 49); });
+    oval(b.x, b.y, 36, 43, OUTLINE); oval(b.x, b.y, 33, 40, grad(b.y - 40, b.y + 40, ...t.c)); oval(b.x - 12, b.y - 17, 7, 11, 'rgb(255 255 255 / .55)', 0.4);
+    blink = false; face(b.x, b.y - 2, 17, b.kind === 'storm' ? 'angry' : 'happy');
+  }
 }
 function lose() { S.lastRescue = (S.lastRescue ?? -9) - 1; S.falls = (S.falls || 0) + 1; S.score = S.waveScore; save(); sfx('lose'); setMode('lost'); }
 
 /* ---------- Fruit Frenzy: the matching mini-game ---------- */
-/* need = fruits to clear, time = seconds. Cozy is more generous. */
+/* need = fruits to clear, time = seconds, size = fruits per side, ice = most frozen fruits, more = extra fruits every 4 waves.
+   The rescue match stays the easier one, because it comes when things are already tense. */
 const FRENZY = {
-  rescue: { cozy: { need: 15, time: 30 }, challenge: { need: 20, time: 26 } },
-  bonus:  { cozy: { need: 21, time: 36 }, challenge: { need: 27, time: 32 } }
+  rescue: { cozy: { need: 26, time: 28, size: 6, ice: 0, more: 0 }, challenge: { need: 36, time: 24, size: 6, ice: 2, more: 1 } },
+  bonus:  { cozy: { need: 48, time: 32, size: 7, ice: 5, more: 2 }, challenge: { need: 66, time: 30, size: 7, ice: 9, more: 3 } }
 };
-const N = 6, KINDS = 5, CELL = 60;
-let M = null;
-
+const KINDS = 5, CELL = 60;
+const YUM = ['', '', 'Sweet!', 'Yummy!', 'Amazing!', 'Fruit-tastic!'];
+let N = 6, M = null;
 /* When the castle is about to be swarmed, or halfway through every third wave */
 function matchCheck() {
   if (S.wave < 2 || S.endIn || S.rain.length) return;
@@ -869,32 +1227,40 @@ function matchCheck() {
 }
 function openMatch(kind) {
   const f = FRENZY[kind][S.level];
-  M = { kind, need: f.need, total: f.time, time: f.time, got: 0, grid: null, phase: 'idle', t: 0, sel: null, cur: [2, 2], swap: null, combo: 0, popped: null, over: 0, won: false, bits: [], keys: false };
-  do { M.grid = Array.from({ length: N }, () => Array.from({ length: N }, () => ({ k: Math.floor(Math.random() * KINDS), off: 0 }))); } while (findRuns().size || !hasMove());
+  const step = Math.min(6, Math.floor(S.wave / 4)), frozen = S.wave < 7 ? 0 : Math.min(f.ice, 1 + step);
+  N = f.size;
+  M = { extra: 0, best: 0, beams: [], kind, need: f.need + f.more * step, total: f.time, time: f.time, got: 0, grid: null, phase: 'idle', t: 0, sel: null, cur: [2, 2], swap: null, combo: 0, popped: null, over: 0, won: false, bits: [], keys: false };
+  do { M.grid = Array.from({ length: N }, () => Array.from({ length: N }, () => ({ k: Math.floor(Math.random() * KINDS), off: 0 })));
+    for (let i = 0; i < frozen; i++) at(Math.floor(rand(0, N)), Math.floor(rand(1, N))).ice = true; } while (findRuns().size || !hasMove());
   M.grid.forEach((row, y) => row.forEach((c, x) => { c.off = -(N + 1) * CELL - (N - y) * 14 - x * 18; }));
   M.phase = 'fall';
   $('matchTitle').textContent = kind === 'rescue' ? 'Fruit Frenzy!' : 'Bonus Frenzy!';
   $('matchText').textContent = kind === 'rescue'
     ? `Quick, ${PLAYER_NAME}! Swap fruits to line up 3 and call in a Fruit Strike.`
-    : 'Swap fruits to line up 3. The faster you finish, the more you win.';
+    : frozen ? 'Line up 4 or 5 for special fruits. Match next to ice to break it.' : 'Line up 3, or go for 4 or 5 to make special fruits!';
   sfx('frenzy');
   sizeBoard();
   setMode('match');
 }
 const at = (x, y) => M.grid[y]?.[x];
-/* Every fruit that is part of a line of 3 or more */
-function findRuns() {
-  const hit = new Set();
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) for (const [dx, dy] of [[1, 0], [0, 1]]) {
-    const k = at(x, y).k;
-    if (at(x + dx, y + dy)?.k === k && at(x + 2 * dx, y + 2 * dy)?.k === k) for (let i = 0; i < 3; i++) hit.add((y + i * dy) * N + x + i * dx);
+/* Every line of 3 or more equal fruits */
+function findLines() {
+  const lines = [];
+  for (const across of [true, false]) for (let i = 0; i < N; i++) for (let j = 0; j < N;) {
+    const get = n => across ? at(n, i) : at(i, n), k = get(j).k; let end = j + 1;
+    while (end < N && get(end).k === k) end++;
+    if (k >= 0 && end - j > 2) lines.push({ across, cells: Array.from({ length: end - j }, (_, n) => across ? i * N + j + n : (j + n) * N + i) });
+    j = end;
   }
-  return hit;
+  return lines;
 }
+const findRuns = () => new Set(findLines().flatMap(l => l.cells));
 function trade(a, b) { const g = M.grid, c = g[a[1]][a[0]]; g[a[1]][a[0]] = g[b[1]][b[0]]; g[b[1]][b[0]] = c; }
 function hasMove() {
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) for (const [dx, dy] of [[1, 0], [0, 1]]) {
-    if (!at(x + dx, y + dy)) continue;
+    const a = at(x, y), b = at(x + dx, y + dy);
+    if (!b || a.ice || b.ice) continue;
+    if (a.sp === 'rainbow' || b.sp === 'rainbow') return [[x, y], [x + dx, y + dy]];
     trade([x, y], [x + dx, y + dy]); const good = findRuns().size > 0; trade([x, y], [x + dx, y + dy]);
     if (good) return [[x, y], [x + dx, y + dy]];
   }
@@ -903,25 +1269,56 @@ function hasMove() {
 function trySwap(a, b) {
   M.sel = null;
   if (M.phase !== 'idle' || M.over || !at(...b) || Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) !== 1) return;
+  if (at(...a).ice || at(...b).ice) { sfx('clink'); return; }
   M.swap = { a, b, back: false }; M.phase = 'swap'; M.t = 0; M.combo = 0; M.idle = 0;
 }
-function popRuns() {
-  const runs = findRuns();
-  if (!runs.size) return false;
-  M.popped = runs; M.phase = 'pop'; M.t = 0; M.combo++;
-  M.got = Math.min(M.need, M.got + runs.size);
-  for (const i of runs) for (let n = 0; n < 4; n++) M.bits.push({ x: (i % N + 0.5) * CELL, y: (Math.floor(i / N) + 0.5) * CELL, vx: rand(-130, 130), vy: rand(-170, 40), t: rand(0.3, 0.6), c: FRUIT_COLORS[at(i % N, Math.floor(i / N)).k] });
-  sfx('match');
+/* Clears every line. 4 in a row leaves a fruit that clears its whole line, an L or T shape leaves a bomb,
+   and 5 in a row leaves a rainbow star, which clears every fruit of the color you swap it with. */
+function popRuns(swapped) {
+  const cellOf = i => at(i % N, Math.floor(i / N)), hit = new Set(), make = new Map(), lines = findLines();
+  const pair = swapped ? [M.swap.a, M.swap.b].map(([x, y]) => y * N + x) : [], star5 = pair.find(i => cellOf(i).sp === 'rainbow');
+  if (star5 != null) {
+    const other = cellOf(pair.find(i => i !== star5));
+    hit.add(star5);
+    M.grid.flat().forEach((c, i) => { if (c.k === other.k || other.sp === 'rainbow') hit.add(i); });
+  } else if (!lines.length) return false;
+  for (const l of lines) {
+    l.cells.forEach(i => hit.add(i));
+    const cross = lines.find(o => o.across !== l.across && o.cells.some(i => l.cells.includes(i)));
+    const spot = l.cells.length < 5 && cross ? l.cells.find(i => cross.cells.includes(i)) : pair.find(i => l.cells.includes(i)) ?? l.cells[l.cells.length >> 1];
+    const sp = l.cells.length > 4 ? 'rainbow' : cross ? 'bomb' : l.cells.length === 4 ? (l.across ? 'row' : 'col') : null;
+    if (sp && !cellOf(spot).ice && make.get(spot) !== 'rainbow') make.set(spot, sp);
+  }
+  for (const i of hit) { // special fruits set each other off (the set grows while we walk through it)
+    const sp = cellOf(i).sp, x = i % N, y = Math.floor(i / N);
+    if (!sp || cellOf(i).ice || sp === 'rainbow' && i === star5) continue;
+    const k = Math.floor(Math.random() * KINDS);
+    M.grid.flat().forEach((c, j) => { const u = j % N, v = Math.floor(j / N); if (sp === 'row' ? v === y : sp === 'col' ? u === x : sp === 'bomb' ? Math.abs(u - x) < 2 && Math.abs(v - y) < 2 : c.k === k) hit.add(j); });
+    M.beams.push({ sp, x, y, t: 0.4 }); sfx('big');
+  }
+  const cracked = [];
+  for (const i of [...hit]) for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) { const c = at(i % N + dx, Math.floor(i / N) + dy); if (c?.ice && !cracked.includes(c)) { cracked.push(c); sfx('crack'); } }
+  for (const i of [...hit]) if (cellOf(i).ice) hit.delete(i); // the ice takes the hit, the fruit stays
+  for (const c of cracked) c.ice = false;
+  M.popped = hit; M.phase = 'pop'; M.t = 0; M.combo++; M.best = Math.max(M.best, M.combo);
+  M.got = Math.min(M.need, M.got + hit.size + (M.combo - 1) * 2);
+  M.extra += (M.combo - 1) * 2 + make.size * 3;
+  if (M.combo > 1 && !M.over) M.time = Math.min(M.total, M.time + 1); // a combo buys a second
+  for (const i of hit) for (let n = 0; n < 4; n++) M.bits.push({ x: (i % N + 0.5) * CELL, y: (Math.floor(i / N) + 0.5) * CELL, vx: rand(-130, 130), vy: rand(-170, 40), t: rand(0.3, 0.6), c: FRUIT_COLORS[cellOf(i).k] || '#fff' });
+  for (const [i, sp] of make) { const c = cellOf(i); hit.delete(i); c.sp = sp; c.born = clock; if (sp === 'rainbow') { c.k = -1; earn('match'); } }
+  sfx('match'); if (make.size) sfx('award');
   return true;
 }
 function stepMatch(dt) {
   for (const b of M.bits) { b.t -= dt; b.vy += 400 * dt; b.x += b.vx * dt; b.y += b.vy * dt; }
   M.bits = M.bits.filter(b => b.t > 0);
+  for (const b of M.beams) b.t -= dt;
+  M.beams = M.beams.filter(b => b.t > 0);
   M.t += dt; M.idle = (M.idle || 0) + dt;
   if (M.phase === 'swap' && M.t > 0.15) {
     trade(M.swap.a, M.swap.b);
     if (M.swap.back) M.phase = 'idle';
-    else if (!popRuns()) { M.swap.back = true; M.t = 0; sfx('nope'); }
+    else if (!popRuns(true)) { M.swap.back = true; M.t = 0; sfx('nope'); }
   } else if (M.phase === 'pop' && M.t > 0.2) {
     for (let x = 0; x < N; x++) {
       const left = []; for (let y = 0; y < N; y++) if (!M.popped.has(y * N + x)) left.push([M.grid[y][x], y]);
@@ -935,10 +1332,11 @@ function stepMatch(dt) {
     for (const c of M.grid.flat()) if (c.off < 0) { c.v = (c.v || 0) + 2600 * dt; c.off = Math.min(0, c.off + c.v * dt); if (c.off === 0) c.v = 0; else busy = true; }
     if (!busy && (M.over || !popRuns())) {
       M.phase = 'idle';
-      if (!hasMove()) do { for (const c of M.grid.flat()) c.k = Math.floor(Math.random() * KINDS); } while (findRuns().size || !hasMove());
+      if (!hasMove()) do { for (const c of M.grid.flat()) { c.ice = false; if (c.sp !== 'rainbow') c.k = Math.floor(Math.random() * KINDS); } } while (findRuns().size || !hasMove());
     }
   }
   if (M.over) { if ((M.over -= dt) <= 0) finishMatch(); return; }
+  if (M.time < 6 && Math.ceil(M.time) !== Math.ceil(M.time - dt)) sfx('tick');
   M.time = Math.max(0, M.time - dt);
   if (M.got >= M.need) endMatch(true); else if (!M.time) endMatch(false);
 }
@@ -948,7 +1346,7 @@ function endMatch(won) {
   sfx(won ? 'win' : 'nope');
 }
 function finishMatch() {
-  const { kind, won, got, need, time } = M;
+  const { kind, won, got, need, time, extra, best } = M;
   M = null;
   setMode('play');
   if (kind === 'rescue') {
@@ -960,15 +1358,22 @@ function finishMatch() {
       sfx('rain');
     } else for (const e of S.enemies) { hit(e, e.max * 0.25 * got / need); if (e.hp > 0 && !ENEMIES[e.kind].boss) { if (ENEMIES[e.kind].fly) e.vx = 420; else jump(e, 340, 300); } }
   } else {
-    const coins = won ? 12 + 3 * S.wave + Math.floor(time) * 2 : Math.round(8 * got / need), points = won ? 100 + Math.floor(time) * 10 : 0;
+    const coins = won ? 12 + 3 * S.wave + Math.floor(time) * 2 + extra : Math.round(8 * got / need) + Math.floor(extra / 2), points = won ? 100 + Math.floor(time) * 10 : 0;
     S.coins += coins; S.score += points;
-    S.bannerText = '+' + coins + ' coins'; S.bannerSub = won ? '+' + points + ' points, ' + Math.floor(time) + ' seconds to spare' : 'A little something for trying'; S.banner = 2.4;
+    S.bannerText = '+' + coins + ' coins'; S.bannerSub = won ? '+' + points + ' points, ' + (best > 2 ? 'best combo x' + best : Math.floor(time) + ' seconds to spare') : 'A little something for trying'; S.banner = 2.4;
     for (let i = 0; i < 8; i++) S.loot.push({ x: 480, y: 200, vx: rand(-200, 200), vy: rand(-300, -100), t: 0 });
     sfx('buy');
   }
 }
 const FRUIT_COLORS = ['#ef476f', '#ff9f1c', '#4d7fe0', '#ffd23f', '#55b85a'];
-function boardFruit(k, x, y, size) {
+function boardFruit(k, x, y, size, sp, ice) {
+  if (sp === 'rainbow') {
+    ctx.save(); ctx.translate(x, y); ctx.scale(size, size);
+    star(0, 0, 29, '#4a2545', clock); star(0, 0, 24, ctx.createConicGradient ? (g => { ['#ff6f8f', '#ffb13d', '#ffe35a', '#7fdc7a', '#6fb8ff', '#b48cf0', '#ff6f8f'].forEach((c, i) => g.addColorStop(i / 6, c)); return g; })(ctx.createConicGradient(clock, 0, 0)) : '#ffd34f', clock);
+    for (const d of [-1, 1]) oval(d * 5, 1, 2.6, 3.6, '#4a2545');
+    ctx.restore(); return;
+  }
+  if (sp) { ctx.globalAlpha = 0.55 + Math.sin(clock * 6) * 0.25; oval(x, y, 28 * size, 28 * size, '#fff'); ctx.globalAlpha = 1; arc(x, y, 27 * size, 0, 7, '#ffb627', 3); }
   ctx.save(); ctx.translate(x, y); ctx.scale(size, size);
   const ink = '#4a2545', path = [
     () => { ctx.moveTo(0, 23); ctx.bezierCurveTo(-29, 7, -24, -19, 0, -14); ctx.bezierCurveTo(24, -19, 29, 7, 0, 23); },
@@ -986,6 +1391,9 @@ function boardFruit(k, x, y, size) {
   if (k === 4) { box(-25, -14, 50, 9, 4, ink); box(-23, -12.500, 46, 6, 3, '#55b85a'); }
   for (const d of [-1, 1]) { oval(d * 7, 3, 3, 3.800, ink); oval(d * 7 - 1, 1.800, 1.200, 1.400, '#fff'); oval(d * 12, 8, 3, 1.800, 'rgb(255 255 255 / .4)'); }
   arc(0, 7, 3, 0.2, 2.940, ink, 1.800);
+  if (sp === 'row' || sp === 'col') { if (sp === 'col') ctx.rotate(Math.PI / 2); for (const d of [-1, 1]) { shape(ink, () => { ctx.moveTo(d * 30, 0); ctx.lineTo(d * 17, -10); ctx.lineTo(d * 17, 10); }); shape('#fff', () => { ctx.moveTo(d * 26, 0); ctx.lineTo(d * 19, -5.5); ctx.lineTo(d * 19, 5.5); }); } }
+  if (sp === 'bomb') for (let i = 0; i < 6; i++) { const a = i * 1.047 + clock * 1.5; star(Math.cos(a) * 24, Math.sin(a) * 24, 6.5, '#fff', a); }
+  if (ice) { box(-27, -27, 54, 54, 12, 'rgb(150 215 250 / .62)'); line([[-19, -6], [-19, -19], [-6, -19]], '#fff', 4); line([[6, 20], [20, 20], [20, 8]], 'rgb(255 255 255 / .7)', 3); }
   ctx.restore();
 }
 let boardPx = 1;
@@ -1011,17 +1419,24 @@ function drawMatch() {
     if (M.popped?.has(y * N + x)) size = Math.max(0.05, 1.25 - M.t * 6);
     if (hint?.some(h => h[0] === x && h[1] === y)) size = 1 + Math.sin(clock * 9) * 0.09;
     if (M.sel && M.sel[0] === x && M.sel[1] === y) size = 1.12;
-    boardFruit(at(x, y).k, px, py, size);
+    const c = at(x, y); if (c.born && clock - c.born < 0.35) size *= 1.5 - (clock - c.born) * 1.4;
+    boardFruit(c.k, px, py, size, c.sp, c.ice);
+  }
+  for (const b of M.beams) {
+    const x = (b.x + 0.5) * CELL, y = (b.y + 0.5) * CELL, w = CELL * b.t * 2;
+    ctx.globalAlpha = Math.min(1, b.t * 3); ctx.fillStyle = '#fffbe0';
+    if (b.sp === 'row') ctx.fillRect(0, y - w / 2, N * CELL, w); else if (b.sp === 'col') ctx.fillRect(x - w / 2, 0, w, N * CELL); else oval(x, y, CELL * (2.2 - b.t * 2), CELL * (2.2 - b.t * 2), '#fffbe0');
+    ctx.globalAlpha = 1;
   }
   for (const s of M.bits) star(s.x, s.y, 8, s.c, s.t * 8);
   if (M.over) {
     ctx.fillStyle = 'rgb(255 248 239 / .72)'; ctx.fillRect(0, 0, N * CELL, N * CELL);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     label(M.won ? (M.kind === 'rescue' ? 'Fruit Strike!' : 'Cleared!') : 'Time is up!', N * CELL / 2, N * CELL / 2, 48, '#d6336c', '#fff', 12);
-  } else if (M.combo > 1 && M.phase !== 'idle') { ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; label('Combo x' + M.combo, N * CELL / 2, 40, 34, '#d6336c', '#fff', 9); }
+  } else if (M.combo > 1 && M.phase !== 'idle') { ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; label(YUM[Math.min(5, M.combo)] + ' x' + M.combo, N * CELL / 2, 44, 34 + Math.min(4, M.combo) * 4, '#d6336c', '#fff', 10); }
   ctx = main;
   $('matchGoal').style.width = M.got / M.need * 100 + '%'; put($('matchCount'), M.got + ' of ' + M.need + ' fruits');
-  $('matchTime').style.width = M.time / M.total * 100 + '%'; put($('matchLeft'), Math.ceil(M.time) + ' seconds');
+  $('matchTime').style.width = M.time / M.total * 100 + '%'; put($('matchLeft'), Math.ceil(M.time) + ' seconds'); $('matchTime').style.background = M.time < 6 ? '#ff7a6b' : '';
 }
 
 /* ---------- Sounds, made by the browser so there are no sound files ---------- */
@@ -1046,15 +1461,24 @@ const SOUNDS = {
   throw: { gap: 70,  play: a => { const p = rand(0.94, 1.06); note(a, 420 * p, 760 * p, 0, 0.09, 0.09); } },
   bop:   { gap: 60,  play: a => { const p = rand(0.92, 1.08); note(a, 310 * p, 170 * p, 0, 0.1, 0.18, 'triangle'); } },
   clink: { gap: 60,  play: a => { note(a, 1500, 1200, 0, 0.06, 0.1, 'triangle'); note(a, 2100, 1900, 0.01, 0.05, 0.05); } },
+  crack: { gap: 100, play: a => { note(a, 900, 300, 0, 0.16, 0.2, 'triangle'); tune(a, [1319, 1047, 1568], 0.05, 0.12, 0.12); } },
+  thunder: { gap: 400, play: a => { note(a, 95, 40, 0, 0.7, 0.35, 'triangle'); note(a, 160, 50, 0.08, 0.5, 0.2, 'triangle'); } },
   toss:  { gap: 120, play: a => note(a, 260, 620, 0, 0.18, 0.1) },
   chant: { gap: 900, play: a => [0, 0.16, 0.32].forEach((s, i) => { note(a, 185 - i * 12, 150, s, 0.13, 0.13, 'triangle'); note(a, 278, 225, s, 0.12, 0.07, 'triangle'); }) },
   stomp: { gap: 200, play: a => { note(a, 130, 45, 0, 0.3, 0.42, 'triangle'); note(a, 70, 38, 0.02, 0.35, 0.3); } },
   boss:  { gap: 900, play: a => { tune(a, [196, 196, 233, 294], 0.17, 0.32, 0.2); tune(a, [98, 98, 117, 147], 0.17, 0.34, 0.16); } },
   bossdown: { gap: 900, play: a => { tune(a, [523, 659, 784, 1047, 1319, 1568], 0.09, 0.4, 0.17); tune(a, [262, 330, 392, 523], 0.14, 0.5, 0.13); } },
   match: { gap: 60,  play: a => { const p = 1.122 ** Math.min(8, M ? M.combo : 1); tune(a, [523 * p, 659 * p, 784 * p], 0.05, 0.18, 0.16); } },
+  tick:  { gap: 200, play: a => note(a, 1250, 1100, 0, 0.05, 0.13, 'triangle') },
   nope:  { gap: 100, play: a => { note(a, 260, 200, 0, 0.12, 0.12); note(a, 210, 160, 0.1, 0.16, 0.12); } },
   frenzy: { gap: 500, play: a => tune(a, [659, 784, 659, 784, 1047], 0.08, 0.2, 0.17) },
-  cheer: { gap: 60,  play: a => { const p = rand(0.96, 1.06); note(a, 660 * p, 880 * p, 0, 0.11, 0.17); note(a, 990 * p, 1320 * p, 0.09, 0.16, 0.14); } },
+  big:    { gap: 60,  play: a => { note(a, 200, 520, 0, 0.12, 0.25, 'triangle'); note(a, 1047, 1568, 0.05, 0.16, 0.15); } },
+  streak: { gap: 100, play: a => { const p = 1.06 ** Math.min(12, S.streak / 3); tune(a, [784 * p, 988 * p, 1175 * p, 1568 * p], 0.055, 0.2, 0.17); } },
+  fever:  { gap: 500, play: a => tune(a, [523, 659, 784, 1047, 784, 1047, 1319, 1568], 0.065, 0.24, 0.17) },
+  award:  { gap: 300, play: a => { tune(a, [784, 988, 1319, 1568], 0.1, 0.36, 0.16); tune(a, [392, 494, 659, 784], 0.1, 0.36, 0.09); } },
+  chest:  { gap: 300, play: a => { note(a, 180, 320, 0, 0.18, 0.2, 'triangle'); [1047, 1319, 1568, 2093].forEach((f, i) => note(a, f, f, 0.2 + i * 0.08, 0.35, 0.14)); } },
+  balloon: { gap: 30, play: a => { const p = 1.05 ** Math.min(14, P ? P.combo : 0); note(a, 900 * p, 240 * p, 0, 0.07, 0.24, 'triangle'); note(a, 1175 * p, 1568 * p, 0.05, 0.12, 0.1); } },
+  cheer: { gap: 60,  play: a => { const p = 1.045 ** Math.min(16, S.streak) * rand(0.98, 1.02); note(a, 660 * p, 880 * p, 0, 0.11, 0.17); note(a, 990 * p, 1320 * p, 0.09, 0.16, 0.14); } },
   ouch:  { gap: 250, play: a => note(a, 200, 95, 0, 0.22, 0.32, 'triangle') },
   rain:  { gap: 300, play: a => { for (let i = 0; i < 8; i++) note(a, 1400 - i * 90, 900 - i * 60, i * 0.06, 0.12, 0.1); } },
   buy:   { gap: 60,  play: a => tune(a, [880, 1175], 0.07, 0.16, 0.16) },
@@ -1150,7 +1574,7 @@ const SAVE_KEY = 'cuddle-castle-save-1';
 let canSave = true;
 function save() {
   try {
-    localStorage.setItem(SAVE_KEY, JSON.stringify({ level: S.level, wave: S.wave, coins: S.coins, score: S.score, up: S.up }));
+    localStorage.setItem(SAVE_KEY, JSON.stringify({ level: S.level, wave: S.wave, coins: S.coins, score: S.score, up: S.up, hero: S.hero, gold: !!S.goldNext, sun: S.sun }));
   } catch { canSave = false; }
 }
 function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch { canSave = false; } }
@@ -1169,6 +1593,7 @@ function continueGame(d) {
   newGame(d.level);
   S.wave = d.wave; S.coins = d.coins; S.score = d.score;
   for (const k of Object.keys(UPGRADES)) S.up[k] = d.up[k];
+  reach(S.wave); S.goldNext = d.gold === true; S.sun = d.sun === 3 ? 3 : 0;
   S.hp = maxHp();
   openShop('Welcome back!', 'Your castle is just how you left it.');
 }
@@ -1180,6 +1605,97 @@ function showTitle() {
   $('bNew').hidden = !d;
   $('saveNote').textContent = canSave ? 'Your progress saves by itself after every wave.' : 'This browser is blocking saves, so progress will be lost when you close the page.';
   setMode('title');
+}
+
+/* ---------- Friends, achievements and heroes: kept even when a new castle starts ---------- */
+const EXTRAS_KEY = 'cuddle-castle-extras-1';
+const STARS = {
+  first: ['First friend', 'Cheer up a grump'], roll: ['On a roll', 'Cheer up 5 in a row'], fever: ['Berry Fever', 'Cheer up 10 in a row'], twenty: ['Unstoppable', 'Cheer up 20 in a row'],
+  crowd: ['Cuddle crowd', 'Cheer up 100 grumps'], thousand: ['Queen of cuddles', 'Cheer up 1000 grumps'], perfect: ['Not a scratch', 'Win wave 4 or later with a perfect wall'],
+  boss: ['Big softie', 'Cheer up a boss'], bosses: ['Boss bestie', 'Cheer up all four bosses'], maps: ['World traveler', 'Visit all four maps'],
+  match: ['Fruit genius', 'Line up 5 fruits'], balloons: ['Balloon pro', 'Pop 20 at one party'], chests: ['Treasure hunter', 'Open 5 chests'],
+  heroes: ['Full team', 'Unlock every hero'], album: ["Everybody's friend", 'Fill the whole album'], sun: ['???', 'A secret. Look up!']
+};
+function readExtras() {
+  const fresh = { best: 1, hero: 'koala', friends: {}, done: {}, bosses: {}, cheered: 0, chests: 0 };
+  try {
+    const d = JSON.parse(localStorage.getItem(EXTRAS_KEY)) || {};
+    for (const k in fresh) if (typeof d[k] === typeof fresh[k] && d[k] !== null && !(typeof d[k] === 'number' && !(d[k] >= 0))) fresh[k] = d[k];
+  } catch {}
+  return fresh;
+}
+let X = readExtras();
+function saveExtras() { try { localStorage.setItem(EXTRAS_KEY, JSON.stringify(X)); } catch {} }
+const toasts = [];
+function toast(text, small = '') {
+  toasts.push([text, small]);
+  if (toasts.length === 1) showToast();
+}
+function showToast() {
+  if (!toasts.length) return;
+  const el = $('toast'), sub = document.createElement('small');
+  sub.textContent = toasts[0][1]; el.replaceChildren(toasts[0][0], sub); el.classList.add('on');
+  setTimeout(() => { el.classList.remove('on'); setTimeout(() => { toasts.shift(); showToast(); }, 350); }, toasts.length > 3 ? 1300 : 2200);
+}
+function earn(id) {
+  if (X.done[id]) return;
+  X.done[id] = 1; S.coins += 20; saveExtras();
+  toast('Achievement: ' + (id === 'sun' ? 'Sunny side up' : STARS[id][0]), '+20 coins'); sfx('award');
+}
+/* The first time a grump cheers up, it goes in the album */
+function meet(e) {
+  X.cheered++;
+  if (!X.friends[e.kind]) { X.friends[e.kind] = 1; toast('New friend: ' + ENEMIES[e.kind].name, 'Added to your album'); saveExtras(); }
+  earn('first'); if (X.cheered >= 100) earn('crowd'); if (X.cheered >= 1000) earn('thousand');
+  if (Object.keys(ENEMIES).every(k => X.friends[k])) earn('album');
+}
+/* Unlocks heroes when a new wave is reached */
+function reach(w) {
+  const was = X.best;
+  X.best = Math.max(X.best, w);
+  for (const h of Object.values(HEROES)) if (h.from > was && h.from <= X.best) { toast('New hero: ' + h.name + '!', 'Pick ' + h.name + ' under Heroes'); sfx('award'); }
+  if (Object.values(HEROES).every(h => h.from <= X.best)) earn('heroes');
+  if (X.best > 15) earn('maps');
+  saveExtras();
+}
+const upName = k => k === 'skill' ? hero().skill : k === 'weapon' ? { bunny: 'Carrots', fox: 'Melons' }[S.hero] || 'Berries' : UPGRADES[k].name;
+const three = (id, n, go) => { for (let i = 0; i < n; i++) { const b = document.createElement('button'); b.innerHTML = '<canvas width="128" height="112"></canvas><b></b>'; b.onclick = () => go(i); $(id).append(b); } };
+function openHeroes() {
+  before = mode;
+  Object.entries(HEROES).forEach(([k, h], i) => {
+    const b = $('heroes').children[i], open = h.from <= X.best;
+    b.disabled = !open; b.setAttribute('aria-pressed', S.hero === k);
+    b.children[1].textContent = h.name; b.children[2].textContent = h.about;
+    b.children[3].textContent = !open ? 'Reach wave ' + h.from : S.hero === k ? 'Playing now' : 'Tap to pick';
+    icon(b.firstChild, () => character(k, 0, 2, 'happy', 0, 1, 0, 1.05));
+  });
+  setMode('heroes');
+}
+function pickHero(i) {
+  const k = Object.keys(HEROES)[i];
+  if (HEROES[k].from > X.best) return;
+  S.hero = X.hero = k; saveExtras(); save(); sfx('buy');
+  const back = before; openHeroes(); before = back;
+}
+function openAlbum() {
+  before = mode;
+  const kinds = Object.keys(ENEMIES), met = kinds.filter(k => X.friends[k]).length;
+  $('albumText').textContent = `${met} of ${kinds.length} grumps have become friends.`;
+  $('friends').replaceChildren(...kinds.map(k => {
+    const box = document.createElement('div'), c = document.createElement('canvas'), big = REACH[k];
+    c.width = 128; c.height = 112;
+    icon(c, () => { if (X.friends[k]) character(ENEMIES[k].joy || k, 0, 4, 'joy', 0, 1, 0, big ? 0.52 * 110 / big : 0.95); else { oval(0, 4, 34, 34, '#ecd3da'); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; label('?', 0, 6, 40, '#b48ba6', '#fff', 0.1); } });
+    box.append(c, X.friends[k] ? ENEMIES[k].name : 'Not met yet');
+    return box;
+  }));
+  $('stars').replaceChildren(...Object.entries(STARS).map(([id, [name, how]]) => {
+    const li = document.createElement('li'), b = document.createElement('b'), done = X.done[id];
+    b.textContent = (done ? '★ ' : '') + (done && id === 'sun' ? 'Sunny side up' : name); li.className = done ? 'done' : '';
+    li.append(b, done && id === 'sun' ? 'You tickled the sun!' : how);
+    return li;
+  }));
+  setMode('album');
+  $('pAlbum').scrollTop = 0;
 }
 
 /* ---------- Shop and menus ---------- */
@@ -1197,7 +1713,7 @@ function drawShop() {
   for (const [i, k] of Object.keys(UPGRADES).entries()) {
     const u = UPGRADES[k], b = $('shop').children[i];
     b.disabled = S.coins < cost(k);
-    b.querySelector('b').textContent = u.name;
+    b.querySelector('b').textContent = upName(k);
     b.querySelector('.lvl').textContent = 'Level ' + S.up[k];
     b.querySelector('.what').textContent = u.text(S.up[k]);
     b.querySelector('.price').textContent = cost(k);
@@ -1220,7 +1736,13 @@ for (const k of Object.keys(UPGRADES)) {
   b.onclick = () => buy(k);
   $('shop').append(b);
 }
-const PANELS = { title: ['pTitle', 'bStart'], new: ['pNew', 'bCozy'], shop: ['pShop', 'bNext'], lost: ['pLost', 'bRetry'], match: ['pMatch', 'board'], pause: ['pPause', 'bResume'] };
+three('chests', 3, openChest);
+three('heroes', Object.keys(HEROES).length, pickHero);
+for (const b of $('heroes').children) { const about = document.createElement('span'), state = document.createElement('span'); state.className = 'state'; b.append(about, state); }
+$('bChest').onclick = () => { if (mode === 'chest' && chestOpen) nextStop(); };
+$('bHeroes').onclick = openHeroes;
+for (const b of document.querySelectorAll('.bAlbum')) b.onclick = openAlbum;
+const PANELS = { chest: ['pChest', 'chests'], heroes: ['pHeroes', 'bHeroDone'], album: ['pAlbum', 'bAlbumDone'], title: ['pTitle', 'bStart'], new: ['pNew', 'bCozy'], shop: ['pShop', 'bNext'], lost: ['pLost', 'bRetry'], match: ['pMatch', 'board'], pause: ['pPause', 'bResume'] };
 function setMode(m) {
   mode = m;
   holding = false; keys.clear();
@@ -1229,19 +1751,20 @@ function setMode(m) {
   hud();
 }
 function pause() {
-  if (!['play', 'shop', 'lost', 'match'].includes(mode)) return;
+  if (!['play', 'shop', 'lost', 'match', 'pop'].includes(mode)) return;
   before = mode;
   showLevel();
   setMode('pause');
 }
 function askNew() {
   if (mode === 'new') return;
-  if (mode !== 'pause') before = mode;
+  if (!SIDE.includes(mode)) before = mode;
   const d = readSave();
   $('newText').textContent = d ? 'This replaces your saved castle at wave ' + d.wave + '.' : 'Pick a mode. You can switch any time from the pause menu.';
   setMode('new');
 }
-function goBack() { if (mode === 'pause' || mode === 'new') setMode(before); }
+const SIDE = ['pause', 'new', 'heroes', 'album']; // screens that lead back to where you were
+function goBack() { if (SIDE.includes(mode)) { if (before === 'shop') drawShop(); setMode(before); } }
 function startNew(level) { clearSave(); newGame(level); startWave(); }
 function showLevel() { $('bLevel').textContent = 'Mode: ' + lv().name; }
 
@@ -1250,7 +1773,7 @@ $('bRetry').onclick = () => { S.hp = maxHp(); openShop('Ready for another go?', 
 $('bPause').onclick = () => mode === 'pause' ? goBack() : pause();
 $('bSkip').onclick = () => { if (M && !M.over) { M.time = 0; } };
 $('bRestart').onclick = $('bNew').onclick = $('bOver').onclick = askNew;
-$('bResume').onclick = $('bBack').onclick = goBack;
+$('bResume').onclick = $('bBack').onclick = $('bHeroDone').onclick = $('bAlbumDone').onclick = goBack;
 $('bCozy').onclick = () => startNew('cozy');
 $('bChallenge').onclick = () => startNew('challenge');
 $('bLevel').onclick = () => { S.level = S.level === 'cozy' ? 'challenge' : 'cozy'; showLevel(); if (readSave()) { const d = readSave(); d.level = S.level; try { localStorage.setItem(SAVE_KEY, JSON.stringify(d)); } catch {} } };
@@ -1266,10 +1789,12 @@ function hud() {
   $('sMeter').className = f < 0.35 ? 'low' : '';
   const b = $('bSkill'), wait = Math.ceil(S.skillWait), state = !S.up.skill ? 'locked' : wait ? 'wait' : 'ready';
   if (b.dataset.state !== state) b.dataset.state = state;
+  if (b.dataset.hero !== S.hero) { b.dataset.hero = S.hero; icon($('skillArt'), SHOP_ART.skill); }
+  b.style.visibility = mode === 'pop' ? 'hidden' : '';
   b.style.setProperty('--p', S.up.skill ? 1 - S.skillWait / skillTime() : 0);
   put($('skillCount'), state === 'wait' ? wait : '');
-  put($('skillTag'), state === 'locked' ? 'In shop' : state === 'wait' ? 'Fruit Rain' : 'Ready! (E)');
-  const label = 'Fruit Rain: ' + (state === 'locked' ? 'unlock it in the shop' : state === 'wait' ? 'recharging' : 'ready');
+  put($('skillTag'), state === 'locked' ? 'In shop' : state === 'wait' ? hero().skill : 'Ready! (E)');
+  const label = hero().skill + ': ' + (state === 'locked' ? 'unlock it in the shop' : state === 'wait' ? 'recharging' : 'ready');
   if (b.title !== label) { b.title = label; b.setAttribute('aria-label', label); }
 }
 
@@ -1283,6 +1808,7 @@ function point(ev) {
   aim.y = clamp((ev.clientY - b.top) / scale + TOP, TOP + 20, GROUND);
 }
 stage.addEventListener('pointerdown', ev => {
+  if (mode === 'pop' && ev.button <= 0) { ev.preventDefault(); P.keys = false; point(ev); popAt(aim.x, aim.y); return; }
   if (mode !== 'play' || ev.button > 0) return;
   ev.preventDefault(); point(ev); holding = true; holdId = ev.pointerId;
   try { stage.setPointerCapture(ev.pointerId); } catch {}
@@ -1328,18 +1854,19 @@ const KEYS = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'righ
   ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', Space: 'fire' };
 addEventListener('keydown', ev => {
   if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
-  if (ev.code === 'KeyP' || ev.code === 'Escape') { if (!ev.repeat) mode === 'pause' || mode === 'new' ? goBack() : pause(); return; }
+  if (ev.code === 'KeyP' || ev.code === 'Escape') { if (!ev.repeat) SIDE.includes(mode) ? goBack() : pause(); return; }
   if (ev.code === 'KeyN') { if (!ev.repeat) toggleMusic(); return; }
   if (ev.code === 'KeyM') { if (!ev.repeat) toggleSound(); return; }
   if (mode === 'shop' && /^Digit[1-4]$/.test(ev.code)) return buy(Object.keys(UPGRADES)[ev.code[5] - 1]);
   if (mode === 'match') return matchKey(ev);
-  if (mode !== 'play') return;
+  if (mode === 'pop' && ev.code === 'Space') { ev.preventDefault(); P.keys = true; if (!ev.repeat) popAt(aim.x, aim.y); return; }
+  if (mode !== 'play' && mode !== 'pop') return;
   if (ev.code === 'KeyE') return useSkill();
-  if (KEYS[ev.code] && !(ev.code === 'Space' && ev.target.tagName === 'BUTTON')) { ev.preventDefault(); keys.add(KEYS[ev.code]); }
+  if (KEYS[ev.code] && !(ev.code === 'Space' && ev.target.tagName === 'BUTTON')) { ev.preventDefault(); keys.add(KEYS[ev.code]); if (P) P.keys = true; }
 });
 addEventListener('keyup', ev => keys.delete(KEYS[ev.code]));
 addEventListener('blur', () => { keys.clear(); holding = false; });
-document.addEventListener('visibilitychange', () => { if (document.hidden && (mode === 'play' || mode === 'match')) pause(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && ['play', 'match', 'pop'].includes(mode)) pause(); });
 
 /* ---------- Drawing helpers ---------- */
 function oval(x, y, rx, ry, fill, turn = 0) {
@@ -1425,6 +1952,29 @@ const DRAW = {
     if (mood === 'happy') arc(0, 14, 5, 0.3, 2.8, '#3b1f3a', 2);
     const lift = mood === 'throw' ? -14 : 8 + Math.sin(t) * 2;
     line([[17, 30], [32, 20 + lift]], '#8595ab', 12); line([[-17, 30], [-26, 42]], '#8595ab', 11);
+  },
+  bunny(mood, t) {
+    const f = Math.sin(t) * 0.05;
+    for (const d of [-1, 1]) { oval(d * 13, -40, 9.5, 26, '#f3e3ee', d * 0.14 + f); oval(d * 13, -38, 5, 18, '#ffb3cc', d * 0.14 + f); }
+    oval(0, 34, 22, 20, grad(14, 54, '#fff', '#e3cfe0')); oval(0, 38, 13, 13, '#fff');
+    oval(0, 0, 33, 29, grad(-30, 30, '#ffffff', '#ead7e6'));
+    shape('#3fb89a', () => { ctx.moveTo(-24, 21); ctx.quadraticCurveTo(0, 35, 24, 21); ctx.lineTo(20, 31); ctx.quadraticCurveTo(0, 42, -20, 31); });
+    shape('#2b927a', () => { ctx.moveTo(-14, 31); ctx.lineTo(-26, 45); ctx.lineTo(-10, 44); });
+    face(0, -3, 23, mood); oval(0, 4, 4, 3, '#ff7fa5');
+    const lift = mood === 'throw' ? -14 : 8 + Math.sin(t) * 2;
+    line([[17, 30], [32, 20 + lift]], '#efdcea', 12); line([[-17, 30], [-26, 42]], '#efdcea', 11);
+  },
+  fox(mood, t) {
+    shape('#e9762b', () => { ctx.moveTo(14, 44); ctx.quadraticCurveTo(48, 48, 47, 16 + Math.sin(t) * 4); ctx.quadraticCurveTo(34, 24, 18, 26); }); oval(45, 18 + Math.sin(t) * 4, 7, 9, '#fff');
+    for (const d of [-1, 1]) { shape('#e9762b', () => { ctx.moveTo(d * 8, -22); ctx.quadraticCurveTo(d * 25, -56, d * 34, -52); ctx.quadraticCurveTo(d * 40, -28, d * 30, -8); }); shape('#5b2f28', () => { ctx.moveTo(d * 26, -41); ctx.quadraticCurveTo(d * 32, -54, d * 34, -51); ctx.quadraticCurveTo(d * 38, -40, d * 36, -32); }); shape('#ffd9c2', () => { ctx.moveTo(d * 17, -23); ctx.quadraticCurveTo(d * 25, -38, d * 29, -36); ctx.lineTo(d * 28, -14); }); }
+    oval(0, 34, 22, 20, grad(14, 54, '#f28a3c', '#cf5f1c')); oval(0, 38, 13, 13, '#fff3e6');
+    oval(0, 0, 34, 29, grad(-30, 30, '#ff9d4d', '#e26f22'));
+    for (const d of [-1, 1]) oval(d * 17, 11, 17, 14, '#fff6ec'); oval(0, 17, 15, 10, '#fff6ec');
+    shape('#4d7fe0', () => { ctx.moveTo(-24, 21); ctx.quadraticCurveTo(0, 35, 24, 21); ctx.lineTo(20, 31); ctx.quadraticCurveTo(0, 42, -20, 31); });
+    shape('#355fb8', () => { ctx.moveTo(-14, 31); ctx.lineTo(-26, 45); ctx.lineTo(-10, 44); });
+    face(0, -3, 23, mood); oval(0, 4, 5, 3.6, '#3b1f3a');
+    const lift = mood === 'throw' ? -14 : 8 + Math.sin(t) * 2;
+    line([[17, 30], [32, 20 + lift]], '#8a3f2a', 12); line([[-17, 30], [-26, 42]], '#8a3f2a', 11);
   },
   strawberry(mood) {
     shape(grad(-20, 30, '#ff6b8a', '#d92b55'), () => { ctx.moveTo(0, 30); ctx.bezierCurveTo(-36, 9, -30, -23, 0, -18); ctx.bezierCurveTo(30, -23, 36, 9, 0, 30); });
@@ -1537,6 +2087,61 @@ const DRAW = {
     face(-1, 9, 15, mood);
   },
 
+  crab(mood, t) {
+    const s = Math.sin(t) * 4;
+    for (const d of [-1, 1]) {
+      for (const i of [0, 1, 2]) line([[d * (12 + i * 5), 16], [d * (22 + i * 6), 22 + (i % 2 ? s : -s) * 0.5], [d * (20 + i * 7), 30]], '#b8402c', 5);
+      line([[d * 22, 2], [d * 34, -12 + s * d]], '#d9533b', 8);
+      oval(d * 37, -21 + s * d, 12, 12, '#f0674a'); shape('#8f2c1c', () => { ctx.moveTo(d * 37, -19 + s * d); ctx.lineTo(d * 45, -36 + s * d); ctx.lineTo(d * 33, -36 + s * d); });
+    }
+    oval(0, 6, 30, 22, grad(-16, 28, '#ff9470', '#d9482f')); shine(-15, -5, 7, 4); face(0, 3, 19, mood);
+  },
+  puffer(mood, t) {
+    const f = Math.sin(t * 2) * 5;
+    shape('#f0a030', () => { ctx.moveTo(22, 0); ctx.lineTo(46, -13 + f); ctx.lineTo(39, f * 0.5); ctx.lineTo(46, 13 + f); });
+    shape('#e08a1c', () => { for (let i = 0; i < 36; i++) { const a = i * Math.PI / 18, r = i % 2 ? 26 : 35; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } });
+    oval(0, 0, 28, 27, grad(-27, 27, '#ffe680', '#ffb53d')); oval(-3, 13, 19, 11, '#fff8e0'); oval(19, 6, 6, 10 + f * 0.3, '#f0a030', 0.5);
+    shine(-13, -15, 7, 4); face(-5, -2, 19, mood);
+  },
+  turtle(mood, t) {
+    feet(t, 27, 15, '#4f9a5c', 10);
+    oval(5, -5, 34, 29, grad(-34, 24, '#c98d4f', '#8a5a30'));
+    for (const [x, y] of [[5, -24], [-15, -14], [26, -14], [31, 6]]) oval(x, y, 8, 6.5, '#e3b06f');
+    oval(-3, 7, 25, 21, grad(-14, 28, '#b5e89a', '#74bf6e')); shine(-17, -3, 4, 6); face(-4, 4, 18, mood);
+  },
+  cactus(mood, t) {
+    const s = Math.sin(t) * 2;
+    feet(t, 28, 8, '#a86b3c', 9);
+    for (const [d, y] of [[-1, 2], [1, -6]]) { line([[d * 18, y + 6], [d * 34, y + 4], [d * 35, y - 13 + s]], '#4da45a', 13); line([[d * 31, y - 9 + s], [d * 31, y + 1]], '#86d483', 3); }
+    box(-22, -40, 44, 68, 21, grad(-40, 28, '#86d483', '#3f9550'));
+    for (const x of [-12, 0, 12]) line([[x, -32], [x, 22]], 'rgb(40 110 60 / .28)', 2.5);
+    for (const a of [0, 1.257, 2.513, 3.77, 5.027]) oval(6 + Math.cos(a) * 7, -40 + Math.sin(a) * 5, 5.5, 5, '#ff7fb0'); oval(6, -40, 4, 4, '#ffd34f');
+    shine(-14, -24, 3.5, 7, 0.1); face(-1, 0, 18, mood);
+  },
+  scorpion(mood, t) {
+    const s = Math.sin(t) * 4;
+    for (const [x, y, r] of [[25, 6, 11], [36, -6, 10], [38, -21, 9], [30, -34, 8]]) oval(x, y + s * 0.3, r, r, '#a55cc4');
+    shape('#5b2a78', () => { ctx.moveTo(33, -42 + s * 0.3); ctx.quadraticCurveTo(16, -52, 6, -36 + s * 0.3); ctx.quadraticCurveTo(18, -38, 26, -30 + s * 0.3); });
+    for (const i of [0, 1, 2]) line([[-8 + i * 11, 14], [-14 + i * 14, 28 + (i % 2 ? s : -s) * 0.4]], '#7a3d98', 5);
+    for (const [y, d] of [[8, 1], [16, -1]]) { line([[-18, y], [-33, y - 6 + s * d]], '#8d4bae', 7); oval(-37, y - 9 + s * d, 9, 8, '#c07adf'); }
+    oval(0, 6, 27, 20, grad(-14, 26, '#cf8fee', '#8d4bae')); shine(-12, -5, 7, 4); face(-4, 3, 18, mood);
+  },
+  snowman(mood, t) {
+    const s = Math.sin(t) * 3;
+    for (const d of [-1, 1]) line([[d * 18, 8], [d * 36, -4 + s * d], [d * 42, -12 + s * d]], '#7a5236', 4);
+    oval(0, 15, 25, 19, grad(-4, 34, '#ffffff', '#bcd9f2')); for (const y of [10, 20]) oval(0, y, 2.6, 2.6, '#4a2545');
+    oval(0, -11, 22, 20, grad(-32, 10, '#ffffff', '#cfe4f7'));
+    box(-17, -31, 34, 6, 3, '#3a3560'); box(-12, -48, 24, 19, 4, '#3a3560'); box(-12, -36, 24, 5, 1, '#e8447e');
+    face(0, -13, 16, mood); shape('#ff9f1c', () => { ctx.moveTo(1, -12); ctx.lineTo(-13, -6); ctx.lineTo(1, -6); });
+  },
+  snowball(mood) { oval(0, 0, 19, 19, grad(-19, 19, '#ffffff', '#b9d8f3')); shine(-8, -9, 4, 3); face(0, 0, 12, mood); },
+  icecube(mood, t) {
+    feet(t, 28, 11, '#5fa8d8', 9);
+    box(-28, -29, 56, 55, 11, grad(-29, 26, '#d8f4ff', '#74c3ee')); box(-23, -24, 46, 45, 8, 'rgb(255 255 255 / .28)');
+    line([[-20, -8], [-20, -19], [-9, -19]], '#fff', 4); line([[21, 8], [21, 17], [12, 17]], 'rgb(255 255 255 / .7)', 3);
+    face(-1, 0, 20, mood);
+  },
+
   king(mood, t) {
     const s = Math.sin(t) * 5;
     oval(-24, 64 - Math.max(0, s), 18, 10, '#4f8a3a'); oval(22, 64 - Math.max(0, -s), 18, 10, '#4f8a3a');
@@ -1545,6 +2150,34 @@ const DRAW = {
     for (const [x, y] of [[-48, -24], [-32, -50], [-8, -62], [16, -58], [36, -46], [50, -20], [-20, -28], [22, -26], [-40, -6], [42, -4]]) oval(x, y, 5, 4, '#7ddb7a');
     line([[-46, 14], [-60, 30 + s]], '#7dbb52', 13); line([[46, 14], [60, 30 - s]], '#7dbb52', 13);
     crown(0, -76, 1); face(0, 14, 34, mood, 'grin');
+  },
+  walrus(mood, t) {
+    const s = Math.sin(t) * 5;
+    for (const d of [-1, 1]) oval(d * 30, 60 - Math.max(0, d * s), 20, 10, '#7a5a5e');
+    shape(grad(-60, 66, '#c79a94', '#8d6468'), () => { ctx.moveTo(0, -62); ctx.bezierCurveTo(44, -62, 50, -22, 58, 10); ctx.bezierCurveTo(74, 68, 34, 66, 0, 66); ctx.bezierCurveTo(-34, 66, -74, 68, -58, 10); ctx.bezierCurveTo(-50, -22, -44, -62, 0, -62); });
+    oval(0, 42, 36, 24, '#dcb6ae');
+    for (const d of [-1, 1]) line([[d * 54, 18], [d * 74, 34 + d * s]], '#8d6468', 16);
+    for (const d of [-1, 1]) shape('#fffdf2', () => { ctx.moveTo(d * 6, 16); ctx.lineTo(d * 21, 16); ctx.quadraticCurveTo(d * 20, 40, d * 11, 52); ctx.quadraticCurveTo(d * 5, 36, d * 6, 16); });
+    for (const d of [-1, 1]) { oval(d * 14, 10, 17, 13, '#f0d3c8'); for (const y of [5, 11, 17]) line([[d * 18, y], [d * 40, y + (y - 11) * 0.9]], '#6b4a50', 2); }
+    oval(0, 0, 8, 6, '#4a2f3a');
+    box(-34, -72, 68, 18, 6, '#2f6fae'); shape('#3f86cc', () => { ctx.moveTo(-40, -68); ctx.quadraticCurveTo(0, -112, 40, -68); }); box(-38, -62, 76, 8, 4, '#24568c'); star(0, -80, 11, '#ffd34f', 0.31);
+    for (const [x, c] of [[-26, '#ffd34f'], [-14, '#ff7a9e']]) { oval(x, 44, 5.5, 5.5, c); }
+    face(0, -22, 30, mood, 'none');
+  },
+  captain(mood, t) {
+    ctx.save(); ctx.scale(1.6, 1.6); DRAW.crab(mood, t); ctx.restore();
+    shape('#3a3560', () => { ctx.moveTo(-42, -20); ctx.quadraticCurveTo(-34, -34, -24, -32); ctx.quadraticCurveTo(0, -72, 24, -32); ctx.quadraticCurveTo(34, -34, 42, -20); ctx.quadraticCurveTo(0, -30, -42, -20); });
+    curve('#ffd34f', 4, () => { ctx.moveTo(-40, -21); ctx.quadraticCurveTo(0, -31, 40, -21); });
+    shape('#fff', () => { ctx.moveTo(0, -33); ctx.bezierCurveTo(-14, -42, -8, -52, 0, -46); ctx.bezierCurveTo(8, -52, 14, -42, 0, -33); });
+  },
+  baroness(mood, t) {
+    feet(t, 44, 15, '#8a4a2c', 11);
+    shape(grad(0, 46, '#ff9dbb', '#d6336c'), () => { ctx.moveTo(-38, 4); ctx.lineTo(38, 4); ctx.lineTo(28, 46); ctx.quadraticCurveTo(0, 52, -28, 46); });
+    for (const x of [-22, -8, 8, 22]) line([[x * 1.25, 8], [x, 44]], '#b52358', 3);
+    for (const [y, w, h] of [[2, 45, 16], [-14, 36, 15], [-29, 25, 13], [-41, 13, 10]]) oval(0, y, w, h, grad(y - h, y + h, '#fffafc', '#ffd0e0'));
+    for (const [x, y, c] of [[-32, 2, '#58b4f0'], [30, -2, '#ffd34f'], [-24, -18, '#7ccf6f'], [23, -17, '#58b4f0'], [-13, -32, '#ffd34f'], [14, -32, '#a884e0']]) line([[x - 3, y], [x + 3, y - 3]], c, 4);
+    oval(0, -53, 9, 9, '#e0243f'); oval(-3, -56, 3, 2.4, '#ffb3c0'); curve('#3c9c5c', 3, () => { ctx.moveTo(0, -60); ctx.quadraticCurveTo(4, -70, 13, -72); });
+    face(0, -4, 25, mood);
   },
   queen(mood, t) {
     const f = Math.sin(t * 3) * 0.3;
@@ -1577,6 +2210,25 @@ function shell(cracked) {
   if (cracked) line([[-6, -30], [-1, -20], [-10, -14], [1, -7], [-4, 0]], '#ffe9c4', 3.5);
   shine(-15, -18, 4, 7, 0.6);
 }
+/* Visiting grumps dress up for the map they are on */
+const OUTFITS = {
+  water() { // swim ring
+    curve('#fff', 11, () => ctx.ellipse(0, 22, 27, 8, 0, 0, 7));
+    ctx.setLineDash([13, 13]); curve('#ff5f86', 11, () => ctx.ellipse(0, 22, 27, 8, 0, 0, 7)); ctx.setLineDash([]);
+  },
+  desert() { // cowboy hat
+    oval(0, -25, 29, 6.5, '#a8683a'); shape(grad(-46, -24, '#d39a5c', '#b0733f'), () => { ctx.moveTo(-16, -26); ctx.quadraticCurveTo(-15, -49, -5, -44); ctx.quadraticCurveTo(0, -40, 5, -44); ctx.quadraticCurveTo(15, -49, 16, -26); }); box(-16, -31, 32, 5, 2, '#e8447e');
+  },
+  snow() { // woolly hat and scarf
+    shape(grad(-46, -20, '#ff7a9e', '#d6336c'), () => { ctx.moveTo(-20, -22); ctx.bezierCurveTo(-20, -48, 20, -48, 20, -22); }); box(-23, -27, 46, 9, 4.5, '#fff'); oval(0, -45, 7, 7, '#fff');
+    shape('#4d9fe0', () => { ctx.moveTo(-25, 18); ctx.quadraticCurveTo(0, 30, 25, 18); ctx.lineTo(23, 26); ctx.quadraticCurveTo(0, 38, -23, 26); }); box(9, 25, 10, 17, 4, '#3b86c4');
+  }
+};
+/* The picture to use for a grump: its own, plus an outfit if it is far from home */
+function dressed(e, look) {
+  const d = ENEMIES[e.kind], map = here();
+  return (look || e.look) + (map === 'meadow' || d.native || d.boss || d.mini || e.kind === 'clove' ? '' : '@' + map);
+}
 function crown(x, y, k) {
   ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
   shape(grad(-22, 12, '#ffe27a', '#f0a312'), () => { for (const [a, b] of [[-26, 12], [-30, -14], [-14, 0], [0, -22], [14, 0], [30, -14], [26, 12]]) ctx.lineTo(a, b); });
@@ -1590,7 +2242,10 @@ function fruit(kind, x, y, turn, size = 1) {
   else if (kind === 'penguin') { ball(9.5, '#dff5ff', '#fff'); oval(3, 3, 3, 3, '#b5e2f7'); }
   else if (kind === 'pineapple') { shape(ink, () => { ctx.moveTo(-13, -12); ctx.lineTo(15, 0); ctx.lineTo(-13, 12); }); shape('#ffc93c', () => { ctx.moveTo(-10, -7.500); ctx.lineTo(10, 0); ctx.lineTo(-10, 7.500); }); }
   else if (kind === 'otter') { shape(ink, () => ctx.arc(0, 4, 14, Math.PI, 0)); shape('#ffb3c6', () => ctx.arc(0, 3, 11, Math.PI, 0)); for (const a of [-0.6, 0, 0.6]) line([[0, 2], [Math.sin(a) * 9, 3 - Math.cos(a) * 9]], '#e8839f', 1.6); }
+  else if (kind === 'carrot') { shape(ink, () => { ctx.moveTo(19, 0); ctx.quadraticCurveTo(-2, -11, -12, -8); ctx.quadraticCurveTo(-16, 0, -12, 8); ctx.quadraticCurveTo(-2, 11, 19, 0); }); for (const a of [-0.5, 0, 0.5]) line([[-11, 0], [-21, a * 14]], '#4fae5b', 4); shape('#ff9f1c', () => { ctx.moveTo(15, 0); ctx.quadraticCurveTo(-2, -8, -10, -5.5); ctx.quadraticCurveTo(-13, 0, -10, 5.5); ctx.quadraticCurveTo(-2, 8, 15, 0); }); line([[-3, -4], [0, -1]], '#e07f0c', 2); }
+  else if (kind === 'melon') { ball(14.5, '#5fbf63', '#d8f7c9'); for (const x of [-7, 0, 7]) curve('#2f8a46', 2.4, () => { ctx.moveTo(x, -12 + Math.abs(x) * 0.4); ctx.quadraticCurveTo(x * 1.5, 0, x, 12 - Math.abs(x) * 0.4); }); }
   else if (kind === 'orange') { ball(13, '#ff9f1c', '#ffd9a3'); oval(5, -13, 7, 3.5, '#43aa66', -0.4); }
+  else if (kind === 'snow') ball(12, '#e6f4ff', '#fff');
   else if (kind === 'honey') { ball(14, '#f4a514', '#ffe27a'); oval(5, 6, 3, 3, '#ffd34f'); }
   else if (kind === 'tomato') { ball(12, '#ee3e36', '#ffb0a6'); star(0, -11, 7, '#3c9c5c', 0.3); }
   else if (kind === 'sock') { for (const [c, w] of [[ink, 17], ['#7fd3f2', 12]]) line([[2, -11], [2, 4], [-9, 9]], c, w); line([[-3, -11], [7, -11]], '#fff', 5); line([[-3, -3], [7, -3]], '#e8447e', 3); }
@@ -1625,11 +2280,11 @@ function painted(key, x0, y0, w, h, draw, light, edge = 2.4) {
   return pic;
 }
 const place = p => ctx.drawImage(p.c, p.x0, p.y0, p.w, p.h);
-const REACH = { king: 114, queen: 114, durian: 102 };
+const REACH = { king: 114, queen: 114, durian: 102, walrus: 112, captain: 84, baroness: 84, bunny: 74 };
 function character(look, x, y, mood, squash = 0, phase = 0, turn = 0, size = 1) {
-  const R = REACH[look] || 63, loop = Math.PI * 2, frame = Math.floor((phase % loop + loop) % loop / loop * FRAMES) % FRAMES;
+  const [body, outfit] = look.split('@'), R = REACH[body] || 63, loop = Math.PI * 2, frame = Math.floor((phase % loop + loop) % loop / loop * FRAMES) % FRAMES;
   const shut = mood !== 'joy' && mood !== 'hurt' && mood !== 'dizzy' && isBlink(look.length * 0.7 + Math.floor(x / 90));
-  const p = painted(look + mood + frame + shut, -R, -R, R * 2, R * 2, () => { blink = shut; DRAW[look](mood, frame / FRAMES * loop); }, () => {
+  const p = painted(look + mood + frame + shut, -R, -R, R * 2, R * 2, () => { blink = shut; DRAW[body](mood, frame / FRAMES * loop); if (outfit) OUTFITS[outfit](); }, () => {
     const g = ctx.createRadialGradient(-R * 0.28, -R * 0.4, R * 0.08, 0, 0, R);
     g.addColorStop(0, 'rgb(255 255 255 / .3)'); g.addColorStop(0.42, 'rgb(255 255 255 / 0)'); g.addColorStop(1, 'rgb(70 15 80 / .36)');
     return g;
@@ -1642,11 +2297,11 @@ function character(look, x, y, mood, squash = 0, phase = 0, turn = 0, size = 1) 
 /* ---------- Scene ---------- */
 /* The time of day changes every wave. Boss waves happen at night. */
 const TIMES = [
-  { name: 'night',   sky: ['#272558', '#5b4c96', '#b58ac4'], far: '#6a62a8', snow: '#c9c4ef', hills: ['#4b6f93', '#3f7f7d'], ground: ['#4c9a72', '#2f6b56'], path: ['#b6a4b8', '#8d7c9a'], tree: ['#3d7c72', '#2a5a5c'], tint: 'rgb(50 40 130 / .11)', stars: true },
+  { name: 'night',   sky: ['#272558', '#5b4c96', '#b58ac4'], far: '#6a62a8', snow: '#c9c4ef', hills: ['#4b6f93', '#3f7f7d'], ground: ['#4c9a72', '#2f6b56'], path: ['#b6a4b8', '#8d7c9a'], tree: ['#3d7c72', '#2a5a5c'], tint: 'rgb(50 40 130 / .11)', stars: true, wash: ['#2b2a6b', 0.5] },
   { name: 'morning', sky: ['#7fd0f5', '#c5ecf7', '#fff3d9'], far: '#a9d3e6', snow: '#fff', hills: ['#bfe5ae', '#9ed68c'], ground: ['#86d071', '#57a852'], path: ['#f4dfae', '#ddbd82'], tree: ['#72c46b', '#4a9d58'] },
   { name: 'noon',    sky: ['#4fb4ee', '#9edcf8', '#e8f8f3'], far: '#8fc0e0', snow: '#fff', hills: ['#a9de9a', '#84c974'], ground: ['#76c862', '#479a48'], path: ['#f0d79c', '#d5b172'], tree: ['#5fb95f', '#3b8f4e'] },
-  { name: 'golden',  sky: ['#6fb7e6', '#ffe0a6', '#ffc98a'], far: '#d3b7bd', snow: '#fff6e0', hills: ['#d3dd8c', '#b0cc6c'], ground: ['#9acb5c', '#6a9c40'], path: ['#f6d594', '#d8a865'], tree: ['#a5bf50', '#77973c'], tint: 'rgb(255 180 70 / .05)' },
-  { name: 'sunset',  sky: ['#7a6bc0', '#f48fb1', '#ffd29a'], far: '#b583b4', snow: '#ffe3e6', hills: ['#c69ab0', '#9aa97c'], ground: ['#8fb465', '#5d8649'], path: ['#edc08f', '#c98f68'], tree: ['#92965e', '#6b7446'], tint: 'rgb(255 110 90 / .05)' }
+  { name: 'golden',  sky: ['#6fb7e6', '#ffe0a6', '#ffc98a'], far: '#d3b7bd', snow: '#fff6e0', hills: ['#d3dd8c', '#b0cc6c'], ground: ['#9acb5c', '#6a9c40'], path: ['#f6d594', '#d8a865'], tree: ['#a5bf50', '#77973c'], tint: 'rgb(255 180 70 / .05)', wash: ['#ff9d45', 0.15] },
+  { name: 'sunset',  sky: ['#7a6bc0', '#f48fb1', '#ffd29a'], far: '#b583b4', snow: '#ffe3e6', hills: ['#c69ab0', '#9aa97c'], ground: ['#8fb465', '#5d8649'], path: ['#edc08f', '#c98f68'], tree: ['#92965e', '#6b7446'], tint: 'rgb(255 110 90 / .05)', wash: ['#a5446e', 0.27] }
 ];
 const now = () => TIMES[S.wave % 5];
 function tree(x, y, k, c) {
@@ -1656,10 +2311,79 @@ function tree(x, y, k, c) {
   for (const [a, b, r] of [[-19, -46, 14], [13, -48, 13], [-4, -67, 16]]) oval(a, b, r, r * 0.9, c[0]);
   oval(-9, -73, 6, 4, 'rgb(255 255 255 / .3)', -0.4); ctx.restore();
 }
+/* Blends two colors, so every map can turn golden, pink or dark with the time of day */
+const rgb = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const mix = (a, b, k) => { const q = rgb(b); return 'rgb(' + rgb(a).map((v, i) => Math.round(v + (q[i] - v) * k)).join(' ') + ')'; };
+function peaks(far, base, snow) {
+  for (const [x, w, h] of [[230, 260, 190], [440, 320, 275], [670, 280, 205], [880, 360, 310], [1090, 290, 215], [1270, 330, 280], [1420, 260, 190]]) {
+    const top = 400 - h;
+    shape(grad(top, 400, far, base), () => { ctx.moveTo(x - w / 2, 420); ctx.quadraticCurveTo(x - w * 0.16, top + 30, x - 16, top + 6); ctx.quadraticCurveTo(x, top - 6, x + 16, top + 6); ctx.quadraticCurveTo(x + w * 0.16, top + 30, x + w / 2, 420); });
+    shape(snow, () => { ctx.moveTo(x - 33, top + 27); ctx.quadraticCurveTo(x - 18, top + 6, x, top); ctx.quadraticCurveTo(x + 18, top + 6, x + 33, top + 27); ctx.quadraticCurveTo(x + 22, top + 20, x + 12, top + 30); ctx.quadraticCurveTo(x, top + 18, x - 11, top + 31); ctx.quadraticCurveTo(x - 20, top + 20, x - 33, top + 27); });
+  }
+}
+/* Draws something at x, y in its own little space, k times its normal size */
+function prop(x, y, k, draw) { ctx.save(); ctx.translate(x, y); ctx.scale(k, k); draw(); ctx.restore(); }
+function ground(c, a, b, M0) { ctx.fillStyle = grad(GROUND, H, c(a), c(b)); ctx.fillRect(-M0, GROUND, W + 2 * M0, H - GROUND + M0); }
+function road(a, b) { shape(grad(464, 506, a, b), () => { ctx.moveTo(205, 466); for (let x = 205; x <= W + 40; x += 40) ctx.lineTo(x, 465 + Math.sin(x * 0.05) * 2); for (let x = W + 40; x >= 205; x -= 40) ctx.lineTo(x, 503 + Math.sin(x * 0.04) * 3); }); }
+/* The three maps beyond the meadow. c = tints a color for the time of day, rnd = the same "random" numbers every time. */
+const LANDS = {
+  water(c, rnd, M0) {
+    for (const [x, w, h] of [[430, 320, 74], [770, 230, 46], [1140, 360, 92]]) shape(grad(372 - h, 372, c('#a6dfa6'), c('#5fae84')), () => { ctx.moveTo(x - w / 2, 374); ctx.quadraticCurveTo(x - w * 0.2, 374 - h * 1.5, x + w * 0.05, 374 - h); ctx.quadraticCurveTo(x + w * 0.3, 374 - h, x + w / 2, 374); });
+    const palm = () => {
+      curve(c('#a8713f'), 11, () => { ctx.moveTo(0, 0); ctx.quadraticCurveTo(-5, -50, 12, -92); });
+      for (const d of [-1, 1]) for (const a of [-0.75, -0.15, 0.5]) { ctx.save(); ctx.translate(12, -92); ctx.scale(d, 1); ctx.rotate(a); shape(c(a < 0 ? '#6fcf74' : '#3f9f5c'), () => { ctx.moveTo(0, 0); ctx.quadraticCurveTo(28, -20, 60, 10); ctx.quadraticCurveTo(28, 4, 0, 5); }); ctx.restore(); }
+      for (const [x, y] of [[7, -85], [17, -84]]) oval(x, y, 6, 6, c('#7a4f2e'));
+    };
+    prop(395, 322, 0.5, palm); prop(1120, 300, 0.6, palm); prop(1190, 312, 0.45, palm);
+    ctx.fillStyle = grad(368, 454, c('#7fdcf0'), c('#2f9fd6')); ctx.fillRect(-M0, 368, W + 2 * M0, 90);
+    for (let i = 0; i < 70; i++) { const x = rnd(230, W), y = rnd(376, 440), w = rnd(10, 26); curve('rgb(255 255 255 / .5)', 2.5, () => { ctx.moveTo(x, y); ctx.quadraticCurveTo(x + w / 2, y - 5, x + w, y); }); }
+    prop(900, 388, 1, () => { shape(c('#ffffff'), () => { ctx.moveTo(4, -74); ctx.quadraticCurveTo(44, -40, 40, -12); ctx.lineTo(4, -12); }); shape(c('#ff7a9e'), () => { ctx.moveTo(-4, -66); ctx.lineTo(-4, -12); ctx.lineTo(-32, -12); }); line([[0, -78], [0, -4]], c('#8a5f4a'), 4); shape(c('#e8604c'), () => { ctx.moveTo(-42, -8); ctx.lineTo(48, -8); ctx.quadraticCurveTo(38, 14, 20, 14); ctx.lineTo(-20, 14); ctx.quadraticCurveTo(-36, 12, -42, -8); }); });
+    ground(c, '#ffe9b8', '#eec27c', M0);
+    shape('rgb(255 255 255 / .85)', () => { ctx.moveTo(-M0, 446); for (let x = -M0; x <= W + M0; x += 20) ctx.lineTo(x, 446 + Math.sin(x * 0.06) * 4); ctx.lineTo(W + M0, 456); ctx.lineTo(-M0, 456); });
+    prop(560, 462, 1.35, palm); prop(1010, 460, 1.15, palm); prop(1290, 464, 1.4, palm);
+    for (let x = 205; x < W + 40; x += 36) { box(x, 464, 34, 40, 4, c(x % 72 < 36 ? '#d8a06a' : '#cb9058')); for (const y of [470, 497]) oval(x + 17, y, 2, 2, c('#8a5f3c')); }
+    for (let i = 0; i < 60; i++) oval(rnd(0, W), rnd(512, H), rnd(2, 5), rnd(1.5, 3), c(i % 2 ? '#dcae69' : '#fff4d6'));
+    for (let i = 0; i < 16; i++) { const x = 30 + i * 84 + rnd(-24, 24), y = rnd(522, H - 10); if (i % 3 === 1) star(x, y, 13, c('#ff8a5c'), rnd(0, 1)); else { shape(c(i % 3 ? '#ffb3c6' : '#fff'), () => ctx.arc(x, y, 11, Math.PI, 0)); for (const a of [-0.6, 0, 0.6]) line([[x, y], [x + Math.sin(a) * 9, y - Math.cos(a) * 9]], c('#e8839f'), 1.6); } }
+  },
+  desert(c, rnd, M0) {
+    for (const [x, w, h] of [[330, 210, 150], [620, 270, 205], [990, 230, 150], [1290, 300, 225]]) {
+      const top = 400 - h, a = w * 0.32;
+      shape(grad(top, 410, c('#f0a070'), c('#f7c795')), () => { ctx.moveTo(x - w / 2, 420); ctx.quadraticCurveTo(x - a - 12, top + h * 0.5, x - a, top + 8); ctx.quadraticCurveTo(x - a, top, x - a + 10, top); ctx.lineTo(x + a - 10, top); ctx.quadraticCurveTo(x + a, top, x + a, top + 8); ctx.quadraticCurveTo(x + a + 12, top + h * 0.5, x + w / 2, 420); });
+      for (const y of [0.18, 0.36]) line([[x - a - 1, top + h * y], [x + a + 1, top + h * y]], c('#d97f55'), 6);
+    }
+    for (const [x, y, w, h, a, b] of [[380, 545, 360, 180, '#ffdf9a', '#f3bd6c'], [860, 565, 400, 215, '#ffd88c', '#efb35f'], [1290, 550, 340, 185, '#ffdf9a', '#f3bd6c']]) oval(x, y, w, h, grad(y - h, 460, c(a), c(b)));
+    const saguaro = () => { for (const [d, y] of [[-1, -34], [1, -48]]) line([[0, y], [d * 22, y], [d * 22, y - 22]], c('#4a9c5a'), 13); line([[0, 0], [0, -84]], c('#5bb068'), 20); for (const x of [-4, 4]) line([[x, -4], [x, -82]], c('#3f8a4e'), 1.8); for (const a of [-5, 3]) oval(a, -95, 5, 5, c('#ff7fb0')); };
+    prop(300, 404, 0.45, saguaro); prop(700, 372, 0.55, saguaro); prop(925, 362, 0.42, saguaro); prop(1180, 384, 0.6, saguaro);
+    prop(490, 446, 0.95, saguaro); prop(1060, 448, 1.15, saguaro); prop(1310, 446, 0.85, saguaro);
+    ground(c, '#ffd68a', '#e9a855', M0);
+    for (const [x, r] of [[330, 16], [600, 20], [628, 14], [830, 18], [1150, 21], [1180, 14]]) { oval(x, 450, r * 1.3, r * 0.9, c('#c98a5c')); oval(x - 4, 445, r * 0.8, r * 0.45, c('#e5ad7c')); }
+    road(c('#fff0c4'), c('#f0c684'));
+    for (let i = 0; i < 60; i++) oval(rnd(225, W), rnd(472, 498), rnd(2.5, 6), rnd(1.5, 3), c(i % 2 ? '#dda55f' : '#fff8e0'));
+    for (let i = 0; i < 26; i++) { const x = rnd(0, W), y = rnd(518, H), w = rnd(30, 70); curve(c('#d99746'), 3, () => { ctx.moveTo(x, y); ctx.quadraticCurveTo(x + w / 2, y - 9, x + w, y); }); }
+    for (let i = 0; i < 15; i++) { const x = 40 + i * 90 + rnd(-20, 20), y = rnd(526, H - 8); for (let p = 0; p < 5; p++) oval(x + Math.cos(p * 1.257) * 5, y + Math.sin(p * 1.257) * 5, 4, 4, c(i % 2 ? '#ff8fb8' : '#ffffff')); oval(x, y, 3, 3, c('#ffb627')); }
+  },
+  snow(c, rnd, M0) {
+    peaks(c('#8fb4e0'), c('#d8eafa'), c('#ffffff'));
+    for (const [x, y, w, h] of [[380, 540, 330, 178], [840, 560, 360, 212], [1260, 550, 330, 190]]) oval(x, y, w, h, grad(y - h, 460, c('#ffffff'), c('#c9e0f5')));
+    const pine = () => { box(-5, -14, 10, 16, 2, c('#7a5236')); for (const [y, w] of [[-12, 30], [-36, 25], [-58, 18]]) { shape(c('#3f8a72'), () => { ctx.moveTo(-w, y); ctx.quadraticCurveTo(0, y + 8, w, y); ctx.lineTo(0, y - 36); }); shape(c('#ffffff'), () => { ctx.moveTo(-w * 0.62, y - 13); ctx.quadraticCurveTo(-w * 0.2, y - 4, 0, y - 12); ctx.quadraticCurveTo(w * 0.25, y - 4, w * 0.62, y - 13); ctx.lineTo(0, y - 38); }); } };
+    for (const [x, y, k] of [[300, 402, 0.55], [350, 392, 0.7], [560, 412, 0.55], [655, 392, 0.66], [742, 370, 0.75], [905, 372, 0.78], [1010, 396, 0.6], [1185, 372, 0.8], [1290, 370, 0.65]]) prop(x, y, k, pine);
+    for (const [x, y, k] of [[470, 446, 1.1], [1090, 446, 1.2], [1290, 448, 1.3]]) prop(x, y, k, pine);
+    prop(800, 450, 1, () => { shape(grad(-62, 0, c('#e3f3ff'), c('#8fbfe6')), () => { ctx.moveTo(-66, 0); ctx.bezierCurveTo(-66, -80, 66, -80, 66, 0); }); for (const y of [-18, -38]) curve(c('#9cc8e8'), 3, () => { ctx.moveTo(-60, y); ctx.quadraticCurveTo(0, y - 10, 60, y); }); shape(c('#4b6fa5'), () => { ctx.moveTo(-17, 0); ctx.bezierCurveTo(-17, -36, 17, -36, 17, 0); }); });
+    for (let x = 270; x < W + M0; x += 34) { box(x, 424, 9, 30, 3, c('#c99a6c')); oval(x + 4.5, 424, 7, 4, c('#ffffff')); }
+    box(262, 431, W, 5, 2, c('#c99a6c')); box(262, 442, W, 5, 2, c('#b5855a'));
+    ground(c, '#ffffff', '#bcd9f2', M0);
+    for (const [x, r] of [[310, 18], [612, 20], [640, 14], [985, 19], [1160, 20], [1330, 16]]) { oval(x, 454, r * 1.5, r * 0.8, c('#dcecfa')); oval(x - 4, 449, r, r * 0.45, c('#ffffff')); }
+    road(c('#d3f0ff'), c('#8fcbef'));
+    for (let i = 0; i < 40; i++) { const x = rnd(225, W), y = rnd(472, 498), w = rnd(12, 34); line([[x, y], [x + w, y - 4]], 'rgb(255 255 255 / .7)', 2.5); }
+    for (let i = 0; i < 26; i++) { const x = rnd(0, W), y = rnd(520, H), w = rnd(30, 80); curve(c('#a9cbea'), 3, () => { ctx.moveTo(x, y); ctx.quadraticCurveTo(x + w / 2, y - 8, x + w, y); }); }
+    for (let i = 0; i < 22; i++) { const x = rnd(10, W), y = rnd(518, H - 6), r = rnd(5, 9); for (let p = 0; p < 3; p++) line([[x - Math.cos(p * 1.047) * r, y - Math.sin(p * 1.047) * r], [x + Math.cos(p * 1.047) * r, y + Math.sin(p * 1.047) * r]], c('#8fc0ea'), 2); }
+  }
+};
 function backdrop() {
-  const T = now(), key = 'scene' + T.name;
+  const T = now(), map = here(), key = 'scene' + map + T.name;
   const old = PAINTED.get(key);
   if (old) return old;
+  for (const k of [...PAINTED.keys()]) if (k.startsWith('scene')) PAINTED.delete(k); // big pictures, so only keep one
   const main = ctx, c = document.createElement('canvas');
   const k = scale * dpr, M0 = 20; // a small margin, so a shaking screen never shows an edge
   c.width = Math.ceil((W + 2 * M0) * k); c.height = Math.ceil((H - TOP + 2 * M0) * k);
@@ -1668,11 +2392,9 @@ function backdrop() {
   const g = ctx.createLinearGradient(0, TOP, 0, GROUND);
   T.sky.forEach((s, i) => g.addColorStop(i / 2, s)); ctx.fillStyle = g; ctx.fillRect(-M0, TOP - M0, W + 2 * M0, H - TOP + 2 * M0);
   if (T.stars) for (let i = 0; i < 130; i++) { const r = rnd(0.8, 2.6); if (i % 9) oval(rnd(0, W), rnd(TOP, 280), r, r, 'rgb(255 250 220 / .85)'); else star(rnd(170, W), rnd(TOP + 20, 200), 7, '#fff3b8', 0.3); }
-  for (const [x, w, h] of [[230, 260, 190], [440, 320, 275], [670, 280, 205], [880, 360, 310], [1090, 290, 215], [1270, 330, 280], [1420, 260, 190]]) {
-    const top = 400 - h;
-    shape(grad(top, 400, T.far, T.sky[2]), () => { ctx.moveTo(x - w / 2, 420); ctx.quadraticCurveTo(x - w * 0.16, top + 30, x - 16, top + 6); ctx.quadraticCurveTo(x, top - 6, x + 16, top + 6); ctx.quadraticCurveTo(x + w * 0.16, top + 30, x + w / 2, 420); });
-    shape(T.snow, () => { ctx.moveTo(x - 33, top + 27); ctx.quadraticCurveTo(x - 18, top + 6, x, top); ctx.quadraticCurveTo(x + 18, top + 6, x + 33, top + 27); ctx.quadraticCurveTo(x + 22, top + 20, x + 12, top + 30); ctx.quadraticCurveTo(x, top + 18, x - 11, top + 31); ctx.quadraticCurveTo(x - 20, top + 20, x - 33, top + 27); });
-  }
+  if (LANDS[map]) LANDS[map](h => T.wash ? mix(h, ...T.wash) : h, rnd, M0);
+  else {
+  peaks(T.far, T.sky[2], T.snow);
   oval(380, 540, 330, 178, grad(362, 460, T.hills[0], T.hills[1])); oval(840, 560, 360, 212, grad(348, 460, T.hills[0], T.hills[1])); oval(1260, 550, 330, 190, grad(360, 460, T.hills[0], T.hills[1]));
   for (const [x, y, k] of [[300, 402, 0.5], [348, 392, 0.62], [560, 412, 0.5], [655, 392, 0.6], [742, 370, 0.7], [795, 366, 0.55], [905, 372, 0.72], [1010, 396, 0.55], [1120, 386, 0.62], [1185, 372, 0.75], [1290, 370, 0.6], [1335, 374, 0.7]]) tree(x, y, k, T.tree);
   oval(600, 590, 420, 182, grad(408, 470, T.hills[1], T.ground[0])); oval(1200, 600, 400, 186, grad(414, 470, T.hills[1], T.ground[0]));
@@ -1689,14 +2411,18 @@ function backdrop() {
     const x = 15 + i * 30.5 + rnd(-12, 12), y = rnd(516, H - 6), petal = ['#fff', '#ffb3c6', '#ffe08a', '#c9b6ff'][i % 4];
     for (let p = 0; p < 5; p++) oval(x + Math.cos(p * 1.257) * 5, y + Math.sin(p * 1.257) * 5, 3.8, 3.8, petal); oval(x, y, 3, 3, i % 4 === 2 ? '#e8839f' : '#ffc93c');
   }
+  }
   ctx = main;
   const pic = { c, x0: -M0, y0: TOP - M0, w: c.width / k, h: c.height / k };
   PAINTED.set(key, pic);
   return pic;
 }
+let sceneNow = null, sceneOld = null, sceneAt = 0;
 function drawSky() {
-  const T = now();
-  place(backdrop());
+  const T = now(), scene = backdrop();
+  if (scene !== sceneNow) { sceneOld = sceneNow; sceneNow = scene; sceneAt = clock; }
+  const fade = Math.min(1, (clock - sceneAt) / 1.4); // the old view melts into the new one
+  if (sceneOld && fade < 1) { place(sceneOld); ctx.globalAlpha = fade; place(scene); ctx.globalAlpha = 1; } else { sceneOld = null; place(scene); }
   ctx.save(); ctx.translate(W - 130, TOP + 128 + Math.sin(clock * 0.7) * 4); ctx.scale(1.3, 1.3); ctx.translate(-845, 0);
   const y = 0;
   if (T.stars) {
@@ -1780,9 +2506,17 @@ function icon(c, draw) {
   draw(); ctx = main;
 }
 const SHOP_ART = {
-  weapon: l => { const n = l >= 7 ? 3 : l >= 3 ? 2 : 1; for (let i = 0; i < n; i++) fruit('berry', (i - (n - 1) / 2) * 38, i === 1 && n === 3 ? -8 : 6, (i - (n - 1) / 2) * 0.25, n === 1 ? 3 : 2.1); },
-  skill: () => { for (const [k, x, y, s] of [['orange', -30, -10, 1.7], ['berry', 26, -18, 1.8], ['orange', 20, 26, 1.4], ['berry', -14, 30, 1.3]]) { line([[x + 4, y - 34], [x + 2, y - 24]], '#8fc7ee', 5); fruit(k, x, y, 0.2, s); } },
-  wall: () => { ctx.save(); ctx.scale(0.32, 0.32); ctx.translate(-135, -315); drawCastle(); ctx.restore(); },
+  weapon: l => { const n = l >= 7 ? 3 : l >= 3 ? 2 : 1; for (let i = 0; i < n; i++) fruit(hero().kind, (i - (n - 1) / 2) * 38, i === 1 && n === 3 ? -8 : 6, (i - (n - 1) / 2) * 0.25, n === 1 ? 2.8 : 2); },
+  skill: () => {
+    if (S.hero === 'bunny') { for (const i of [-1, 0, 1]) fruit('carrot', i * 26, 4 + Math.abs(i) * 10, -1.57 + i * 0.45, 1.9); return; }
+    if (S.hero === 'fox') {
+      for (const [c, w] of [['#4a2545', 15], ['#9fdcff', 8]]) for (let i = 0; i < 6; i++) { const a = i * 1.047, x = Math.cos(a), y = Math.sin(a), at = (r, s) => [x * r - y * s, y * r + x * s]; line([[0, 0], at(44, 0)], c, w); line([at(38, 13), at(26, 0), at(38, -13)], c, w); }
+      return;
+    }
+    for (const [x, y, r] of [[-22, -20, 18], [4, -30, 23], [27, -19, 16]]) oval(x, y, r + 4, r + 4, '#4a2545');
+    box(-42, -22, 86, 21, 10, '#4a2545'); for (const [x, y, r] of [[-22, -20, 18], [4, -30, 23], [27, -19, 16]]) oval(x, y, r, r, '#8fc7ee'); box(-38, -20, 78, 15, 7, '#8fc7ee');
+    fruit('orange', -26, 20, 0, 1.2); fruit('berry', 2, 36, 0, 1.2); fruit('orange', 28, 18, 0, 1.2);
+  },  wall: () => { ctx.save(); ctx.scale(0.32, 0.32); ctx.translate(-135, -315); drawCastle(); ctx.restore(); },
   guard: l => character(GUARDS[Math.min(l, GUARDS.length - 1)].kind, 0, 4, 'happy', 0, 1, 0, 0.98)
 };
 
@@ -1792,17 +2526,29 @@ function drawEnemy(e) {
   else oval(e.x, GROUND + 6, e.r * 0.6, 4, 'rgb(60 60 50 / .14)');
   const stretch = e.air ? -Math.min(0.13, Math.abs(e.vy) / 4500) : Math.sin(e.t * 7 + e.seed) * 0.025;
   const mood = e.dizzy ? 'dizzy' : e.hurt ? 'hurt' : 'angry';
-  character(e.look, e.x + (e.shiver ? Math.sin(clock * 70) * 3 : 0), e.y, mood, e.squash + stretch, e.t * (d.fly ? 7 : 1.5 + e.speed / 14) + e.seed, e.turn || clamp(e.vx * (d.fly ? 0.0012 : 0), -0.25, 0.25));
+  character(dressed(e), e.x + (e.shiver ? Math.sin(clock * 70) * 3 : 0), e.y, mood, e.squash + stretch, e.t * (d.fly ? 7 : 1.5 + e.speed / 14) + e.seed, e.turn || clamp(e.vx * (d.fly ? 0.0012 : 0), -0.25, 0.25), e.r / d.r);
   if (e.toss != null && e.toss < 1.1 && e.x < RANGE - 40) fruit(e.item, e.x, e.y - e.r - 16, Math.sin(clock * 12) * 0.2);
+  if (e.rage) { ctx.globalAlpha = 0.16 + Math.sin(clock * 8) * 0.07; oval(e.x, e.y, e.r * 1.2, e.r * 1.2, '#ff4d5e'); ctx.globalAlpha = 1; for (const d of [-1, 1]) { const k = (clock * 1.6 + d * 0.25 + 1) % 1; ctx.globalAlpha = 0.7 * (1 - k); oval(e.x + d * e.r * (0.7 + k * 0.3), e.y - e.r - k * 34, 8 + k * 9, 7 + k * 7, '#fff'); } ctx.globalAlpha = 1; }
+  if (e.frozen > 0) { box(e.x - e.r * 1.15, e.y - e.r * 1.2, e.r * 2.3, e.r * 2.35, 12, 'rgb(170 228 255 / .55)'); line([[e.x - e.r * 0.8, e.y - e.r * 0.3], [e.x - e.r * 0.8, e.y - e.r * 0.85], [e.x - e.r * 0.3, e.y - e.r * 0.85]], '#fff', 4); }
   if (e.slow) { ctx.globalAlpha = 0.18; oval(e.x, e.y, e.r * 1.05, e.r * 1.05, '#a8e4ff'); ctx.globalAlpha = 1; }
   if (e.hp < e.max && e !== S.boss) {
-    const y = e.y - e.r - 24;
-    box(e.x - 24, y - 1, 48, 9, 4.5, '#4a2545'); box(e.x - 22, y + 1, 44, 5, 2.5, '#fff');
-    box(e.x - 22, y + 1, Math.max(3, 44 * e.hp / e.max), 5, 2.5, '#e8447e');
+    const y = e.y - e.r - (d.mini ? 40 : 24), w = d.mini ? 90 : 44;
+    box(e.x - w / 2 - 2, y - 1, w + 4, 9, 4.5, '#4a2545'); box(e.x - w / 2, y + 1, w, 5, 2.5, '#fff');
+    box(e.x - w / 2, y + 1, Math.max(3, w * e.hp / e.max), 5, 2.5, d.mini ? '#f4a514' : '#e8447e');
+  }
+}
+function drawShields() {
+  for (const e of S.enemies) if (e.shield > 0) {
+    const k = e.shield / e.shieldMax, r = SHIELD_R * (1 + Math.sin(clock * 4 + e.seed) * 0.015 + (e.ping || 0) * 0.25);
+    const g = ctx.createRadialGradient(e.x - r * 0.3, e.y - r * 0.4, r * 0.1, e.x, e.y, r);
+    g.addColorStop(0, 'rgb(255 255 255 / .28)'); g.addColorStop(0.7, 'rgb(143 216 255 / .1)'); g.addColorStop(1, 'rgb(110 200 255 / ' + (0.22 + (e.ping || 0) * 1.5) + ')');
+    oval(e.x, e.y, r, r, g);
+    ctx.globalAlpha = 0.45; arc(e.x, e.y, r, 0, 7, '#fff', 3); ctx.globalAlpha = 1;
+    arc(e.x, e.y, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k, '#58b4f0', 5);
   }
 }
 function drawAimPath() {
-  const x = HERO.x + 26, y = HERO.y - 4, t = Math.max(0.1, Math.hypot(aim.x - x, aim.y - y) / 820);
+  const x = HERO.x + 26, y = HERO.y - 4, t = Math.max(0.1, Math.hypot(aim.x - x, aim.y - y) / hero().speed);
   const vx = (aim.x - x) / t, vy = (aim.y - y) / t - SHOT_GRAVITY * t / 2;
   for (let i = 2; i < 12; i++) { const k = t * i / 12; oval(x + vx * k, y + vy * k + SHOT_GRAVITY * k * k / 2, 2.6, 2.6, 'rgb(255 255 255 / .55)'); }
   arc(aim.x, aim.y, 19, 0, 7, '#4a2545', 8); arc(aim.x, aim.y, 19, 0, 7, '#fff', 4);
@@ -1844,12 +2590,51 @@ function drawBossBar() {
   box(301, 17, Math.max(18, 418 * e.hp / e.max), 20, 10, e.dizzy ? '#f4a514' : '#e8447e');
   label(ENEMIES[e.kind].name + (e.dizzy ? ': dizzy, hit it now!' : ''), 510, 28, 17, '#fff', '#4a2545', 5);
 }
+/* The streak counter, and a big word when it grows */
+function drawStreak() {
+  if (S.streak > 1) {
+    const f = S.streakT / lv().streak, hot = S.streak >= 10, grow = 1 + Math.max(0, f - 0.88) * 2.2;
+    label('x' + S.streak, 158, 36, Math.min(46, 28 + S.streak) * grow, hot ? '#f07f0c' : '#d6336c', '#fff', 9);
+    box(128, 60, 60, 9, 4.5, '#4a2545'); box(130, 62, Math.max(3, 56 * f), 5, 2.5, hot ? '#ffb627' : '#ff8fab');
+    if (S.fever) label('Berry Fever!', 158, 84, 17, '#a35a00', '#fff3b8', 6);
+  }
+  if (S.cheerT > 0) {
+    const k = Math.min(1, (1.6 - S.cheerT) * 7), size = 40 * (1 + (1 - k) * 0.7);
+    ctx.globalAlpha = Math.min(1, S.cheerT * 3);
+    label(S.cheerText, 530, 200, size, '#f07f0c', '#fff', 11); label(S.cheerSub, 530, 234, 18, '#4a2545', '#fff', 6);
+    ctx.globalAlpha = 1;
+  }
+}
 function drawWind() {
-  if (!S.wind) return;
+  if (S.twist !== 'wind') return;
   for (let i = 0; i < 18; i++) {
     const x = ((i * 173 + S.twistT * S.wind * 1.7) % 1500 + 1500) % 1500 - 70, y = TOP + 90 + (i * 97) % 480, w = S.wind * 0.3;
     curve('rgb(255 255 255 / .6)', 3, () => { ctx.moveTo(x, y); ctx.quadraticCurveTo(x + w / 2, y - 8, x + w, y); });
     oval(x + w * 1.5, y + Math.sin(clock * 5 + i) * 12, 7, 3.500, i % 2 ? '#8fce7f' : '#ffb3c6', clock * 3 + i);
+  }
+}
+function drawWeather() {
+  const w = S.weather, all = [-20, TOP - 20, W + 40, H - TOP + 40];
+  if (S.flash) { ctx.fillStyle = 'rgb(255 255 240 / ' + S.flash * 0.9 + ')'; ctx.fillRect(...all); }
+  if (!w || (mode !== 'play' && mode !== 'pause' && mode !== 'match')) return;
+  /* The same few drops, moving forever */
+  const drops = (n, vx, vy, each) => { ctx.beginPath(); for (let i = 0; i < n; i++) each((((i * 197.3 + clock * vx * (0.8 + i % 5 * 0.1)) % (W + 80)) + W + 80) % (W + 80) - 40, TOP - 20 + (i * 131.7 + clock * vy * (0.8 + i % 7 * 0.07)) % (H - TOP + 40), i); };
+  if (w === 'rain' || w === 'storm') {
+    ctx.fillStyle = w === 'storm' ? 'rgb(40 40 90 / .2)' : 'rgb(70 90 140 / .1)'; ctx.fillRect(...all);
+    drops(w === 'storm' ? 110 : 75, -160, 900, (x, y) => { ctx.moveTo(x, y); ctx.lineTo(x - 5, y + 26); });
+    ctx.strokeStyle = 'rgb(205 232 255 / .6)'; ctx.lineWidth = 2.5; ctx.lineCap = 'round'; ctx.stroke();
+  } else if (w === 'snow') {
+    drops(85, -45, 105, (x, y, i) => { const r = 2.5 + i % 4; ctx.moveTo(x + r, y); ctx.arc(x + Math.sin(clock * 1.4 + i) * 12, y, r, 0, 7); });
+    ctx.fillStyle = 'rgb(255 255 255 / .9)'; ctx.fill();
+  } else if (w === 'sand') {
+    ctx.fillStyle = 'rgb(232 178 96 / .17)'; ctx.fillRect(...all);
+    drops(55, -900, 14, (x, y, i) => { ctx.moveTo(x, y); ctx.lineTo(x + 30 + i % 5 * 12, y - 2); });
+    ctx.strokeStyle = 'rgb(255 238 196 / .55)'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.stroke();
+  } else if (w === 'fog') {
+    const thick = S.level === 'cozy' ? 0.5 : 0.85, g = ctx.createLinearGradient(560, 0, W, 0);
+    g.addColorStop(0, 'rgb(236 242 250 / 0)'); g.addColorStop(0.55, 'rgb(236 242 250 / ' + thick * 0.75 + ')'); g.addColorStop(1, 'rgb(236 242 250 / ' + thick + ')');
+    ctx.fillStyle = g; ctx.fillRect(...all);
+    for (let i = 0; i < 7; i++) oval((i * 260 - clock * 22 + 9000) % (W + 500) - 250, 250 + (i * 83) % 210, 210, 36, 'rgb(255 255 255 / .16)');
   }
 }
 function drawFx() {
@@ -1875,10 +2660,12 @@ function render() {
   sceneView();
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.save();
-  if (S.shake) ctx.translate(Math.sin(clock * 90) * 14 * S.shake, Math.cos(clock * 70) * 8 * S.shake);
+  const jolt = S.shake * (S.level === 'cozy' ? 0.55 : 1); // Cozy shakes less
+  if (jolt) ctx.translate(Math.sin(clock * 90) * 14 * jolt, Math.cos(clock * 70) * 8 * jolt);
   drawSky();
   const bob = Math.sin(clock * 3) * 0.025, low = S.hp / maxHp() < 0.4;
-  character('koala', HERO.x, HERO.y - 4 + S.hops[0].y, S.throwT ? 'throw' : S.endIn ? 'joy' : low ? 'worry' : 'happy', bob, clock * 3);
+  if (S.fever || S.gold) { const g = ctx.createRadialGradient(HERO.x, HERO.y, 10, HERO.x, HERO.y, 90); g.addColorStop(0, 'rgb(255 222 90 / .75)'); g.addColorStop(1, 'rgb(255 222 90 / 0)'); oval(HERO.x, HERO.y, 90, 90, g); }
+  character(S.hero, HERO.x, HERO.y - 4 + S.hops[0].y, S.throwT ? 'throw' : S.endIn ? 'joy' : low ? 'worry' : 'happy', bob, clock * 3);
   drawCastle();
   GUARDS.forEach((g, i) => { if (i < (mode === 'title' ? 3 : S.up.guard)) character(g.kind, g.x, g.y + S.hops[i + 1].y, S.guardWait[i] > g.wait - 0.2 ? 'throw' : S.endIn ? 'joy' : 'happy', -bob, clock * 3 + i); });
 
@@ -1887,23 +2674,30 @@ function render() {
 
   for (const t of S.treats) { const k = Math.max(0.25, Math.abs(Math.cos(t.t * 4 + t.seed))); oval(t.x, t.y, 17 * k, 17, '#4a2545'); oval(t.x, t.y, 14.5 * k, 14.5, '#f4a514'); oval(t.x, t.y, 10 * k, 10, '#ffd34f'); }
   if (mode === 'title') drawParade();
+  if (P) drawPop();
   for (const e of S.enemies) drawEnemy(e);
+  drawShields();
   for (const h of S.happy) { ctx.globalAlpha = Math.min(1, (1.9 - h.t) * 1.4); character(h.look, h.x, h.y, 'joy', 0, h.t * 5 + h.seed, Math.sin(h.t * 6) * 0.15); }
   ctx.globalAlpha = 1;
-  for (const s of S.shots) fruit(s.kind, s.x, s.y, s.kind === 'pineapple' ? Math.atan2(s.vy, s.vx) : s.spin);
+  for (const s of S.shots) { if (s.mine && (S.gold || S.fever)) oval(s.x, s.y, 21, 21, 'rgb(255 214 70 / .5)'); fruit(s.kind, s.x, s.y, ['pineapple', 'carrot'].includes(s.kind) ? Math.atan2(s.vy, s.vx) : s.spin); }
   for (const g of S.globs) fruit(g.kind, g.x, g.y, g.spin);
   for (const r of S.rain) fruit(['orange', 'berry', 'orange'][r.n % 3], r.x, r.y, clock * 5, r.big ? 2.4 : 1);
   for (const f of S.debris) { ctx.globalAlpha = Math.min(1, f.t * 3); fruit(['orange', 'berry', 'orange'][f.n % 3], f.x, f.y, f.t * 9); }
   ctx.globalAlpha = 1;
   drawMood();
   drawWind();
+  drawWeather();
   drawFx();
   ctx.restore();
+  if (S.fever) { const g = ctx.createRadialGradient(W / 2, 190, 420, W / 2, 190, 900); g.addColorStop(0, 'rgb(255 200 60 / 0)'); g.addColorStop(1, 'rgb(255 190 50 / ' + Math.min(0.5, S.fever) * 0.9 + ')'); ctx.fillStyle = g; ctx.fillRect(0, TOP, W, H - TOP); }
   if (mode === 'play') drawAimPath();
+  if (P?.keys) { arc(aim.x, aim.y, 22, 0, 7, '#4a2545', 8); arc(aim.x, aim.y, 22, 0, 7, '#fff', 4); }
   labelView();
   drawBubbles();
   drawBossBar();
-  if (mode !== 'play') return;
+  if (mode === 'pop' && !P.over) { label(Math.ceil(P.time) + ' seconds', 510, 30, 26, '#d6336c', '#fff', 8); label(P.popped + ' popped' + (P.combo > 2 ? ', combo ' + P.combo : ''), 510, 58, 19, '#4a2545', '#fff', 6); }
+  if (mode === 'play') drawStreak();
+  if (mode !== 'play' && mode !== 'pop') return;
   if (S.banner) {
     const k = Math.min(1, (3 - S.banner) * 5), y = 120 - (1 - k) * 60;
     ctx.globalAlpha = Math.min(1, S.banner * 2, k);
@@ -1934,10 +2728,12 @@ function frame(now) {
   const dt = Math.min(0.1, (now - last) / 1000 || 0); last = now;
   if (mode !== 'pause') clock += dt;
   if (mode === 'play') {
-    spare += dt;
+    S.slowmo = Math.max(0, S.slowmo - dt); // a short slow-motion moment when a boss cheers up
+    spare += S.slowmo ? dt * 0.35 : dt;
     while (spare >= STEP && mode === 'play') { update(STEP); spare -= STEP; }
     hud();
   } else spare = 0;
+  if (mode === 'pop') { stepPop(Math.min(dt, 0.05)); hud(); }
   if (mode === 'match') stepMatch(Math.min(dt, 0.05));
   render();
   if (mode === 'match') drawMatch();
